@@ -470,23 +470,51 @@ async function loadAdmin(){
 }
 function aTab(t){AD.tab=t;msg("");document.querySelectorAll(".at").forEach(b=>b.classList.toggle("on",b.dataset.t==t));
  $("#ap").innerHTML="<p>Loading…</p>";run({students:tStu,submissions:tSub,tracks:tTrk,lessons:tLes,tasks:tTsk,messages:tMsg}[t])}
-async function tStu(){const{data,error}=await sb.rpc("admin_students");if(error)throw error;AD.stu=data;
- $("#ap").innerHTML=`<input id="sq" placeholder="Search name or email" oninput="rStu()"><div class="tb" style="margin-top:14px"><table><thead><tr><th>Name</th><th>Email</th><th>College</th><th>Enrollments</th></tr></thead><tbody id="sb2"></tbody></table></div><p id="sn"></p>`;rStu()}
+/* ---- Batch / enrolment dates (shown in India time, IST) ---- */
+const TZ="Asia/Kolkata",DUE_DAYS=90;
+const fD=(iso,t)=>iso?new Date(iso).toLocaleString("en-IN",Object.assign({timeZone:TZ,day:"2-digit",month:"short",year:"numeric"},t?{hour:"2-digit",minute:"2-digit"}:{})):"—";
+const ymOf=iso=>{if(!iso)return "";const p=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit"}).formatToParts(new Date(iso)),g=k=>p.find(x=>x.type===k).value;return g("year")+"-"+g("month")};
+const addD=(iso,n)=>iso?new Date(new Date(iso).getTime()+n*864e5).toISOString():null;
+/* Enrolment times come straight from the enrollments table (admins can read it). If a row has enrolled_at it wins, otherwise created_at. */
+async function enrolMap(){const m=new Map();try{const{data,error}=await sb.from("enrollments").select("*");if(error)throw error;
+ (data||[]).forEach(r=>m.set(r.user_id+"|"+r.track_id,r.enrolled_at||r.created_at||null))}catch(_){}return m}
+/* enrolled = enrolled_at, or the submission date when no enrolment time is available; batch = calendar month of that date; due = +90 days */
+function life(uid,tid,subAt){const real=AD.enr&&AD.enr.get(uid+"|"+tid),at=real||subAt||null;
+ return{enrolled:at,fallback:!real&&!!at,batch:ymOf(at),due:addD(at,DUE_DAYS),submitted:subAt||null}}
+async function tStu(){
+ const[r,sb2,em]=await Promise.all([sb.rpc("admin_students"),sb.rpc("admin_submissions"),enrolMap()]);
+ if(r.error)throw r.error;AD.stu=r.data;AD.enr=em;AD.sub=sb2.error?[]:sb2.data;
+ $("#ap").innerHTML=`<input id="sq" placeholder="Search name or email" oninput="rStu()"><p style="margin:10px 0 0;font-size:.85rem">Dates are shown in India time (IST). Due date = enrolment + ${DUE_DAYS} days.</p><div class="tb" style="margin-top:10px"><table style="min-width:900px"><thead><tr><th>Student</th><th>College</th><th>Track</th><th>Batch</th><th>Enrolled</th><th>Due</th><th>Submitted</th></tr></thead><tbody id="sb2"></tbody></table></div><p id="sn"></p>`;rStu()}
 function rStu(){const q=($("#sq").value||"").toLowerCase(),L=AD.stu.filter(s=>((s.full_name||"")+" "+s.email).toLowerCase().includes(q));
- $("#sb2").innerHTML=L.map(s=>`<tr><td>${esc(s.full_name||"—")}</td><td>${esc(s.email)}</td><td>${esc(s.college||"—")}</td><td>${(s.enrollments||[]).map(e=>`${esc(e.track)} <span class="pill ${e.status=="active"?"dn":""}">${esc(e.status)}</span>`).join("<br>")||"—"}</td></tr>`).join("");
+ $("#sb2").innerHTML=L.map(s=>{
+  const E=(s.enrollments||[]).map(e=>{const t=AD.tracks.find(x=>x.title===e.track),sub=t&&AD.sub.find(x=>x.user_id===s.user_id&&x.track_id===t.id),l=life(s.user_id,t?t.id:"",sub?sub.submitted_at:null);return{e,l}});
+  const who=`<td rowspan="${E.length||1}"><b style="color:var(--head)">${esc(s.full_name||"—")}</b><br>${esc(s.email)}</td><td rowspan="${E.length||1}">${esc(s.college||"—")}</td>`;
+  if(!E.length)return `<tr>${who}<td colspan="5">No enrollments</td></tr>`;
+  return E.map((x,i)=>`<tr>${i?"":who}<td>${esc(x.e.track)} <span class="pill ${x.e.status=="active"?"dn":""}">${esc(x.e.status)}</span></td><td>${esc(x.l.batch||"—")}</td><td>${esc(fD(x.l.enrolled,true))}${x.l.fallback?`<br><small>from submission date</small>`:""}</td><td>${esc(fD(x.l.due))}</td><td>${x.l.submitted?esc(fD(x.l.submitted,true)):"Not submitted"}</td></tr>`).join("")}).join("");
  $("#sn").textContent=L.length+" of "+AD.stu.length+" students"}
-async function tSub(){const{data,error}=await sb.rpc("admin_submissions");if(error)throw error;AD.sub=data;
- $("#ap").innerHTML=`<div class="row"><select id="sf" onchange="rSub()" style="width:auto"><option value="">All statuses</option><option value="submitted">Submitted</option><option value="under_review">Under review</option><option value="scored">Scored</option></select></div><div id="sl" style="margin-top:16px;display:grid;gap:16px"></div>`;rSub()}
+async function tSub(){
+ const[r,em]=await Promise.all([sb.rpc("admin_submissions"),enrolMap()]);
+ if(r.error)throw r.error;AD.sub=r.data;AD.enr=em;
+ AD.sub.forEach(x=>{x._l=life(x.user_id,x.track_id,x.submitted_at)});
+ const batches=[...new Set(AD.sub.map(x=>x._l.batch).filter(Boolean))].sort().reverse();
+ $("#ap").innerHTML=`<div class="row"><select id="fbat" onchange="rSub()" style="width:auto"><option value="">All batches</option>${batches.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select><select id="ftrk" onchange="rSub()" style="width:auto"><option value="">All tracks</option>${AD.tracks.map(t=>`<option value="${esc(t.id)}">${esc(t.title)}</option>`).join("")}</select><select id="sf" onchange="rSub()" style="width:auto"><option value="">All statuses</option><option value="submitted">Submitted</option><option value="under_review">Under review</option><option value="scored">Scored</option></select></div><p id="scn" style="margin:10px 0 0;font-size:.85rem"></p><div id="sl" style="margin-top:16px;display:grid;gap:16px"></div>`;rSub()}
 function safeLink(u){try{const x=new URL(u);return x.protocol==="https:"?x.href:null}catch{return null}}
-function rSub(){const f=$("#sf").value,L=AD.sub.filter(s=>!f||s.status==f);
- $("#sl").innerHTML=L.map(s=>{const i=s.submission_id,l=safeLink(s.drive_link);
-  return `<div class="card"><h3>${esc(s.full_name||s.email)} · ${esc(s.track_title)}</h3><p>${esc(s.email)} · submitted ${esc(new Date(s.submitted_at).toLocaleString())}</p>
+function rSub(){
+ const f=$("#sf").value,fb=$("#fbat").value,ft=$("#ftrk").value;
+ const sc=x=>x.score==null?-Infinity:+x.score,t6=x=>{const v=(x.task_scores||{})[6];return v==null?-Infinity:+v};
+ const L=AD.sub.filter(x=>(!f||x.status==f)&&(!fb||x._l.batch==fb)&&(!ft||x.track_id==ft))
+  .sort((a,b)=>sc(b)-sc(a)||t6(b)-t6(a)||new Date(a.submitted_at)-new Date(b.submitted_at));   /* highest score first; ties by Task 6; unscored last */
+ $("#scn").textContent="Showing "+L.length+" of "+AD.sub.length+" submissions, highest score first (ties by Task 6). Dates in India time (IST); due = enrolment + "+DUE_DAYS+" days.";
+ const fld=(k,v,x)=>`<div><small style="color:var(--mute);font-weight:600">${k}</small><br><b style="color:var(--head)">${esc(v)}</b>${x||""}</div>`;
+ $("#sl").innerHTML=L.map(s=>{const i=s.submission_id,l=safeLink(s.drive_link),d=s._l;
+  return `<div class="card"><h3>${esc(s.full_name||s.email)} · ${esc(s.track_title)}</h3><p>${esc(s.email)}</p>
+  <div class="g" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:6px 0 10px">${fld("Batch",d.batch||"—")}${fld("Enrolled",fD(d.enrolled,true),d.fallback?"<br><small>from submission date</small>":"")}${fld("Due (+"+DUE_DAYS+" days)",fD(d.due))}${fld("Submitted",fD(d.submitted,true))}</div>
   <p>${l?`<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">Open Drive PDF ↗</a>`:"Invalid link"}</p>
   <div class="g" style="grid-template-columns:repeat(auto-fit,minmax(90px,1fr))">${[1,2,3,4,5,6].map(n=>`<div><label for="s${i}t${n}">Task ${n} (${AW[n-1]}%)</label><input id="s${i}t${n}" type="number" min="0" max="100" step="0.5" value="${esc((s.task_scores||{})[n]??"")}"></div>`).join("")}</div>
   <div class="g" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div><label for="s${i}f">Final score</label><input id="s${i}f" type="number" min="0" max="100" step="0.5" value="${esc(s.score??"")}"></div>
   <div><label for="s${i}st">Status</label><select id="s${i}st">${["submitted","under_review","scored"].map(o=>`<option value="${o}" ${s.status==o?"selected":""}>${SL[o]||o}</option>`).join("")}</select></div></div>
   <label style="display:flex;gap:8px;align-items:center;color:var(--head)"><input type="checkbox" id="s${i}w" style="width:auto" ${s.stipend_winner?"checked":""}> 🏆 Stipend winner</label>
-  <div class="row" style="margin-top:14px"><button class="b l" onclick="autoFin('${i}')">Auto-fill weighted final</button><button class="b n" onclick="saveSub('${i}',this)">Save</button><span id="m${i}" style="font-weight:600"></span></div></div>`}).join("")||"<p>No submissions yet.</p>"}
+  <div class="row" style="margin-top:14px"><button class="b l" onclick="autoFin('${i}')">Auto-fill weighted final</button><button class="b n" onclick="saveSub('${i}',this)">Save</button><span id="m${i}" style="font-weight:600"></span></div></div>`}).join("")||"<p>No submissions match these filters.</p>"}
 function autoFin(i){let t=0;for(let n=1;n<=6;n++){const v=NT($("#s"+i+"t"+n).value);if(v==null)return msg("Enter all six task scores first.");t+=v*AW[n-1]/100}
  msg("");$("#s"+i+"f").value=Math.round(t*100)/100}
 function saveSub(i,b){run(async()=>{
@@ -494,7 +522,8 @@ function saveSub(i,b){run(async()=>{
  const fin=NT($("#s"+i+"f").value);if(fin!=null&&(fin<0||fin>100))throw new Error("Final score must be 0–100");
  b.disabled=true;
  try{const{error}=await sb.rpc("admin_set_scores",{p_submission:i,p_task_scores:ts,p_final:fin,p_status:$("#s"+i+"st").value,p_winner:$("#s"+i+"w").checked});
-  if(error)throw error;const m=$("#m"+i);m.textContent="Saved ✓";setTimeout(()=>m.textContent="",2500)}
+  if(error)throw error;const it=AD.sub.find(x=>x.submission_id===i);if(it){it.score=fin;it.status=$("#s"+i+"st").value;it.stipend_winner=$("#s"+i+"w").checked;it.task_scores=Object.fromEntries(Object.entries(ts).filter(e=>e[1]!=null))}
+  const m=$("#m"+i);m.textContent="Saved ✓";setTimeout(()=>m.textContent="",2500)}
  finally{b.disabled=false}})}
 const tkForm=(t)=>{const k=t?t.id:"new";return `<div class="card"><h3>${t?esc(t.title):"Add a track"}</h3><div class="g" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
  <div><label for="k${k}s">Slug</label><input id="k${k}s" value="${esc(t?.slug)}"></div><div><label for="k${k}d">Domain</label><input id="k${k}d" value="${esc(t?.domain)}"></div>
