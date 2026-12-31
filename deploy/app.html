@@ -326,7 +326,7 @@ function route(){const h=(location.hash||"#home").slice(1);let v;
 if(h.startsWith("track-")){const t=TR.find(x=>x.id==h.slice(6));v=t?td(t):V.home()}else v=(V[h]||V.nf||V.home)();
 $("#app").innerHTML=v;const a=h.startsWith("track-")?"domains":h;document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.getAttribute("href")=="#"+a));
 $("#nav").classList.remove("open");$("#mb").setAttribute("aria-expanded","false");h=="domains"&&$("#domains")?$("#domains").scrollIntoView():scrollTo(0,0)}
-$("#ft").innerHTML=`<div class="w"><div class="g"><div><a class="logo" href="#home" style="margin-bottom:8px">${MK()}Hail Technology</a>Learn. Build. Demonstrate.</div><div><b>Tracks</b>${TR.map(t=>`<a href="#track-${t.id}">${t.n}</a>`).join("")}</div><div><b>Company</b><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#terms">Terms</a><a href="#privacy">Privacy Policy</a><a href="#refund">Refund Policy</a></div><div><b>Contact</b><a href="mailto:hailtechnology.support@gmail.com" style="display:inline;overflow-wrap:anywhere">hailtechnology.support@gmail.com</a><br>+91 8075009448</div></div><p style="margin-top:24px;opacity:.7">© 2026 Hail Technology. Cookie and data-handling notes will be added in a later phase.</p></div>`;
+$("#ft").innerHTML=`<div class="w"><div class="g"><div><a class="logo" href="#home" style="margin-bottom:8px">${MK()}Hail Technology</a>Learn. Build. Demonstrate.</div><div><b>Tracks</b>${TR.map(t=>`<a href="#track-${t.id}">${t.n}</a>`).join("")}</div><div><b>Company</b><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#terms">Terms</a><a href="#privacy">Privacy Policy</a><a href="#refund">Refund Policy</a></div><div><b>Contact</b><a href="mailto:hailtechnology.support@gmail.com" style="display:inline;overflow-wrap:anywhere">hailtechnology.support@gmail.com</a><br>+91 9292460798</div></div><p style="margin-top:24px;opacity:.7">© 2026 Hail Technology. Cookie and data-handling notes will be added in a later phase.</p></div>`;
 $("#mb").onclick=()=>{const o=$("#nav").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o)};
 addEventListener("hashchange",route);route();
 </script>
@@ -596,7 +596,7 @@ route();
 <script>
 /* ===== Hail Technology – Phase 6 policies and polish =====
    EDIT THE COMPANY DETAILS HERE. They fill the footer, contact page and policies automatically. */
-const CO={legal:"Hail Technology",brand:"Hail Technology",email:"<a href=\"mailto:hailtechnology.support@gmail.com\" style=\"display:inline;overflow-wrap:anywhere\">hailtechnology.support@gmail.com</a>",phone:"+91 8075009448",
+const CO={legal:"Hail Technology",brand:"Hail Technology",email:"<a href=\"mailto:hailtechnology.support@gmail.com\" style=\"display:inline;overflow-wrap:anywhere\">hailtechnology.support@gmail.com</a>",phone:"+91 9292460798",
  address:"134, Vallanattu, Block 19, Friends Street, Kumbalangi, Kochi, Ernakulam, Kerala – 682007",grievance:"[Grievance Officer name and email – to be added]",
  city:"Kochi, Kerala",updated:"[date – to be added]"};
 /* Numbers in [square brackets] below are suggestions for you to confirm or change. */
