@@ -484,14 +484,12 @@ function life(uid,tid,subAt){const real=AD.enr&&AD.enr.get(uid+"|"+tid),at=real|
 async function tStu(){
  const[r,sb2,em]=await Promise.all([sb.rpc("admin_students"),sb.rpc("admin_submissions"),enrolMap()]);
  if(r.error)throw r.error;AD.stu=r.data;AD.enr=em;AD.sub=sb2.error?[]:sb2.data;
- $("#ap").innerHTML=`<input id="sq" placeholder="Search name or email" oninput="rStu()"><p style="margin:10px 0 0;font-size:.85rem">Dates are shown in India time (IST). Due date = enrolment + ${DUE_DAYS} days.</p><div class="tb" style="margin-top:10px"><table style="min-width:900px"><thead><tr><th>Student</th><th>College</th><th>Track</th><th>Batch</th><th>Enrolled</th><th>Due</th><th>Submitted</th></tr></thead><tbody id="sb2"></tbody></table></div><p id="sn"></p>`;rStu()}
-function rStu(){const q=($("#sq").value||"").toLowerCase(),L=AD.stu.filter(s=>((s.full_name||"")+" "+s.email).toLowerCase().includes(q));
+$("#ap").innerHTML=`<input id="sq" placeholder="Search name or email" oninput="rStu()"><p style="margin:10px 0 0;font-size:.85rem">Dates are shown in India time (IST). Due date = enrolment + ${DUE_DAYS} days.</p><div class="tb" style="margin-top:10px"><table style="min-width:980px"><thead><tr><th>Student</th><th>College</th><th>Track</th><th style="white-space:nowrap">Batch</th><th style="white-space:nowrap">Enrolled</th><th style="white-space:nowrap">Due</th><th style="white-space:nowrap">Submitted</th></tr></thead><tbody id="sb2"></tbody></table></div><p id="sn"></p>`;rStu()}function rStu(){const q=($("#sq").value||"").toLowerCase(),L=AD.stu.filter(s=>((s.full_name||"")+" "+s.email).toLowerCase().includes(q));
  $("#sb2").innerHTML=L.map(s=>{
   const E=(s.enrollments||[]).map(e=>{const t=AD.tracks.find(x=>x.title===e.track),sub=t&&AD.sub.find(x=>x.user_id===s.user_id&&x.track_id===t.id),l=life(s.user_id,t?t.id:"",sub?sub.submitted_at:null);return{e,l}});
   const who=`<td rowspan="${E.length||1}"><b style="color:var(--head)">${esc(s.full_name||"—")}</b><br>${esc(s.email)}</td><td rowspan="${E.length||1}">${esc(s.college||"—")}</td>`;
   if(!E.length)return `<tr>${who}<td colspan="5">No enrollments</td></tr>`;
-  return E.map((x,i)=>`<tr>${i?"":who}<td>${esc(x.e.track)} <span class="pill ${x.e.status=="active"?"dn":""}">${esc(x.e.status)}</span></td><td>${esc(x.l.batch||"—")}</td><td>${esc(fD(x.l.enrolled,true))}${x.l.fallback?`<br><small>from submission date</small>`:""}</td><td>${esc(fD(x.l.due))}</td><td>${x.l.submitted?esc(fD(x.l.submitted,true)):"Not submitted"}</td></tr>`).join("")}).join("");
- $("#sn").textContent=L.length+" of "+AD.stu.length+" students"}
+return E.map((x,i)=>`<tr>${i?"":who}<td>${esc(x.e.track)} <span class="pill ${x.e.status=="active"?"dn":""}">${esc(x.e.status)}</span></td><td style="white-space:nowrap">${esc(x.l.batch||"—")}</td><td style="white-space:nowrap">${esc(fD(x.l.enrolled,true))}${x.l.fallback?`<br><small>from submission date</small>`:""}</td><td style="white-space:nowrap">${esc(fD(x.l.due))}</td><td style="white-space:nowrap">${x.l.submitted?esc(fD(x.l.submitted,true)):"Not submitted"}</td></tr>`).join("")}).join(""); $("#sn").textContent=L.length+" of "+AD.stu.length+" students"}
 async function tSub(){
  const[r,em]=await Promise.all([sb.rpc("admin_submissions"),enrolMap()]);
  if(r.error)throw r.error;AD.sub=r.data;AD.enr=em;
