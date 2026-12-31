@@ -9,10 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 766 764'><rect width='766' height='764' rx='190' fill='%230b2a6b'/><rect x='201' y='152' width='77' height='459' rx='38.5' fill='%23fff'/><rect x='278' y='343' width='211' height='77' fill='%23fff'/><rect x='489' y='295' width='77' height='316' rx='38.5' fill='%23fff'/><circle cx='527' cy='202' r='58' fill='%2345c6f5'/></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
 <style>
-:root{--head:#0b2a6b;--blue:#2f6fdc;--sky:#45c6f5;--org:#f7941d;--bg:#f4f8ff;--card:#f8fbff;--tint:#eef4ff;--line:#d5e2fa;--mute:#4b5f86;--nb:#0b2a6b;--sh:0 8px 24px rgba(11,42,107,.08);
+:root{--head:#0b2a6b;--blue:#2f6fdc;--sky:#45c6f5;--org:#f7941d;--bg:#f4f8ff;--card:#f8fbff;--tint:#eef4ff;--line:#d5e2fa;--mute:#33476c;--nb:#0b2a6b;--sh:0 8px 24px rgba(11,42,107,.08);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--head:#eaf1ff;--bg:#071230;--card:#0d1c44;--tint:#0a1838;--line:#1f3470;--mute:#a4b6dc;--nb:#2f6fdc;--sh:none;color-scheme:dark}}
-:root[data-theme="dark"]{--head:#eaf1ff;--bg:#071230;--card:#0d1c44;--tint:#0a1838;--line:#1f3470;--mute:#a4b6dc;--nb:#2f6fdc;--sh:none;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--head:#eaf1ff;--bg:#071230;--card:#0d1c44;--tint:#0a1838;--line:#1f3470;--mute:#b9caeb;--nb:#2f6fdc;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--head:#eaf1ff;--bg:#071230;--card:#0d1c44;--tint:#0a1838;--line:#1f3470;--mute:#b9caeb;--nb:#2f6fdc;--sh:none;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--mute);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b2a6b;z-index:20}
@@ -28,43 +28,43 @@ nav a.on{border-bottom-color:var(--sky)}nav a.reg{background:#fff;color:#0b2a6b;
 .b{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:13px 26px;font:700 1rem Inter,system-ui,sans-serif;border:0;cursor:pointer;text-decoration:none}
 .b.o{background:var(--org);color:#2b1500}.b.n{background:var(--nb);color:#fff}.b.w{background:#fff;color:#0b2a6b}.b.l{background:transparent;border:1.5px solid var(--line);color:var(--head)}
 .b[aria-disabled=true]{opacity:.7;cursor:not-allowed}
-.hero{background:linear-gradient(135deg,#0a2a74,#1448a8 55%,#5aa9ef);color:#dbe8ff;padding:56px 0 110px;border-radius:0 0 50% 50%/0 0 56px 56px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#0a2a74,#1448a8 55%,#5aa9ef);color:#eaf2ff;padding:56px 0 110px;border-radius:0 0 50% 50%/0 0 56px 56px;position:relative;overflow:hidden}
 .hero h1{color:#fff}.hero h1 span{color:var(--sky)}.hero .w{display:grid;gap:24px;grid-template-columns:1.1fr .9fr;align-items:center}.hero p{font-size:1.1rem;max-width:520px}
 .hero .ac{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.hero .ac a.v{color:#fff;font-weight:700;text-decoration:none}
 .ph{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);margin-right:8px}
 .s{padding:64px 0;position:relative;overflow:hidden}.s.t{background:linear-gradient(180deg,var(--tint),var(--bg))}
 .s::before{content:"";position:absolute;right:-120px;top:-100px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(69,198,245,.18),transparent 70%);pointer-events:none}
 .s>.w{position:relative}.hd{text-align:center;margin-bottom:34px}.hd .sub{max-width:560px;margin:0 auto}
-.eb{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--blue);margin-bottom:8px}
+.eb{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--blue);margin-bottom:8px}
 h2 span{color:var(--blue)}.dk h2{color:#fff}.dk h2 span{color:var(--sky)}
 .g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.g2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:26px;position:relative}
-.card.pb{padding-bottom:96px}.pl{display:inline-block;background:var(--tint);color:var(--blue);border-radius:99px;padding:4px 12px;font-size:.78rem;font-weight:700;margin-bottom:12px}
+.card.pb{padding-bottom:96px}.pl{display:inline-block;background:var(--tint);color:var(--blue);border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:700;margin-bottom:12px}
 .art{position:absolute;right:16px;bottom:14px;width:64px;height:64px;border-radius:20px;background:linear-gradient(145deg,#5aa9ef,#2f6fdc 60%,#0b2a6b);box-shadow:0 10px 18px rgba(11,42,107,.3),inset 0 2px 0 rgba(255,255,255,.4);display:grid;place-items:center;font-size:1.9rem}
 .ic{width:46px;height:46px;border-radius:14px;background:var(--tint);display:grid;place-items:center;font-size:1.4rem;margin-bottom:10px}
-.vt{position:absolute;left:26px;bottom:22px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:6px 8px 6px 16px;font-weight:700;color:var(--head);text-decoration:none;font-size:.9rem}
+.vt{position:absolute;left:26px;bottom:22px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:6px 8px 6px 16px;font-weight:700;color:var(--head);text-decoration:none;font-size:.92rem}
 .vt i{font-style:normal;background:var(--nb);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
 .fl{margin-top:-64px;position:relative;z-index:2}.fl .card{padding:22px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tab{border:1px solid var(--line);background:var(--card);color:var(--head);border-radius:99px;padding:8px 18px;font:700 .9rem Inter,sans-serif;cursor:pointer}
 .tab.on{background:var(--nb);color:#fff;border-color:var(--nb)}
-.trust{margin-top:22px}.trust .c{text-align:center;font-weight:700;color:var(--head);font-size:.92rem}.trust .ic{margin:0 auto 8px}
+.trust{margin-top:22px}.trust .c{text-align:center;font-weight:700;color:var(--head);font-size:.95rem}.trust .ic{margin:0 auto 8px}
 .ban{margin-top:24px;background:linear-gradient(90deg,#0b2a6b,#2f6fdc);color:#fff;border-radius:22px;padding:18px 24px;font-weight:700;text-align:center}
 .trk{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;overflow-x:auto;box-shadow:var(--sh)}
-.st{flex:1;min-width:170px;display:flex;gap:10px;font-size:.88rem;align-items:flex-start;color:var(--head);font-weight:600}.st b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center}
+.st{flex:1;min-width:170px;display:flex;gap:10px;font-size:.9rem;align-items:flex-start;color:var(--head);font-weight:600}.st b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center}
 .st.on b,.st.dn b{background:var(--blue);color:#fff}
 .band{background:linear-gradient(90deg,#0b2a6b,#2f6fdc);padding:44px 0}.band .box{border:1.5px solid rgba(255,255,255,.35);border-radius:18px;padding:20px;text-align:center;color:#cfe0ff}.band .box b{display:block;color:#fff;font-size:2rem;font-weight:800}
-.pan{background:linear-gradient(135deg,#0a2a74,#1448a8 60%,#2f6fdc);color:#dbe8ff;border-radius:26px;padding:34px}.pan h2,.pan h3{color:#fff}.pan h2 span{color:var(--sky)}
+.pan{background:linear-gradient(135deg,#0a2a74,#1448a8 60%,#2f6fdc);color:#eaf2ff;border-radius:26px;padding:34px}.pan h2,.pan h3{color:#fff}.pan h2 span{color:var(--sky)}
 ul.ck{list-style:none;padding:0}ul.ck li{padding-left:26px;position:relative;margin:8px 0}ul.ck li::before{content:"✓";position:absolute;left:0;color:var(--sky);font-weight:800}
 .note{background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:14px 18px;margin-top:22px;color:var(--head)}
-label{display:block;font-size:.82rem;font-weight:600;color:var(--mute);margin:12px 0 4px}
+label{display:block;font-size:.9rem;font-weight:600;color:var(--mute);margin:12px 0 4px}
 input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--head);font:inherit}
 .pg{height:12px;border-radius:99px;background:var(--tint);overflow:hidden;border:1px solid var(--line)}.pg i{display:block;height:100%;background:linear-gradient(90deg,#0b2a6b,#2f6fdc)}
 .tb{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:400px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700;color:var(--head)}
-.pill{font-size:.75rem;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--tint);color:var(--blue)}.pill.dn{background:var(--blue);color:#fff}
-footer{background:#071b4a;color:#b9cdf5;padding:44px 0 30px;font-size:.92rem}footer a{display:block;color:#b9cdf5;text-decoration:none;margin:5px 0}footer b{color:#fff}
+.pill{font-size:.82rem;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--tint);color:var(--blue)}.pill.dn{background:var(--blue);color:#fff}
+footer{background:#071b4a;color:#dbe7ff;padding:44px 0 30px;font-size:.95rem}footer a{display:block;color:#dbe7ff;text-decoration:none;margin:5px 0}footer b{color:#fff}
 @media(max-width:800px){.menu{display:block}nav{display:none;position:absolute;top:64px;left:0;right:0;background:#0b2a6b;flex-direction:column;align-items:stretch;padding:10px 20px}nav.open{display:flex}nav a.reg{margin:8px 0;text-align:center}.hero .w{grid-template-columns:1fr}.hero{padding-bottom:90px}.hero svg{max-width:280px;margin:auto}}
-#domains{scroll-margin-top:72px}.vt.in{position:static;margin-left:auto}.cs{display:inline-block;background:var(--sky);color:#0b2a6b;border-radius:99px;padding:4px 12px;font-size:.78rem;font-weight:800}.tr2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);color:var(--head);font-weight:700}.card.up{border-style:dashed;opacity:.92}
+#domains{scroll-margin-top:72px}.vt.in{position:static;margin-left:auto}.cs{display:inline-block;background:var(--sky);color:#0b2a6b;border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:800}.tr2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);color:var(--head);font-weight:700}.card.up{border-style:dashed;opacity:.92}
 .medal .ic{perspective:400px}
 .medal .md{display:inline-block;transform-style:preserve-3d}
 .medal:hover .md{animation:medalSpin 1.4s cubic-bezier(0.16,1,0.3,1)}
@@ -120,7 +120,7 @@ footer{background:linear-gradient(180deg,#0a2a74,#071b4a)}
 #dmg>.card,#dz .card,.g>.card,.g2>.card,.s .w>.card:only-child{animation:up .45s var(--ease) backwards}
 .g>.card:nth-child(2),.g2>.card:nth-child(2){animation-delay:.06s}.g>.card:nth-child(3),.g2>.card:nth-child(3){animation-delay:.12s}.g>.card:nth-child(4),.g2>.card:nth-child(4){animation-delay:.18s}.g>.card:nth-child(n+5){animation-delay:.22s}
 #toast{animation:up .25s var(--ease)}
-@media(max-width:760px){.s{padding:56px 0}.w{padding:0 18px}.card{padding:22px}.g2{grid-template-columns:1fr!important}[style*="90px 1fr 2fr"]{grid-template-columns:1fr!important}.hero{padding:40px 0 90px}.hd{margin-bottom:32px}.fl .row{flex-direction:column;align-items:stretch}.fl .b{justify-content:center}.band .box b{font-size:1.6rem}.cr .b{flex:1;justify-content:center}}
+@media(max-width:760px){body{font-size:16.5px}.s{padding:56px 0}.w{padding:0 18px}.card{padding:22px}.g2{grid-template-columns:1fr!important}[style*="90px 1fr 2fr"]{grid-template-columns:1fr!important}.hero{padding:40px 0 90px}.hd{margin-bottom:32px}.fl .row{flex-direction:column;align-items:stretch}.fl .b{justify-content:center}.band .box b{font-size:1.6rem}.cr .b{flex:1;justify-content:center}.trust .c{font-size:.98rem}.eb,.pl,.pill,.cs{font-size:.86rem}footer{font-size:.98rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <style id="motion">
@@ -129,7 +129,6 @@ footer{background:linear-gradient(180deg,#0a2a74,#071b4a)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--gl:rgba(106,160,255,.08);--hv:0 0 0 1px rgba(69,198,245,.6),0 0 40px rgba(69,198,245,.28),0 24px 48px -12px rgba(0,0,0,.6)}}
 :root[data-theme="dark"]{--gl:rgba(106,160,255,.08);--hv:0 0 0 1px rgba(69,198,245,.6),0 0 40px rgba(69,198,245,.28),0 24px 48px -12px rgba(0,0,0,.6)}
 @property --sp{syntax:"<number>";inherits:false;initial-value:0}
-/* 1 + 5: hover, spotlight, tilt */
 .card{--sp:0;--spot:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(69,198,245,calc(var(--sp)*.2)),transparent 55%);background-image:var(--spot);transition:transform .35s var(--spring),box-shadow .3s var(--ease),border-color .3s,--sp .35s var(--ease)}
 .card.up{background-image:var(--spot),linear-gradient(160deg,var(--card),var(--tint))}
 .card.empty{background-image:var(--spot),radial-gradient(circle at 50% -10%,rgba(69,198,245,.22),transparent 60%)}
@@ -144,19 +143,16 @@ footer{background:linear-gradient(180deg,#0a2a74,#071b4a)}
 .b.o:hover,.b.n:hover{background-position:100% 0}
 .b:active,.tab:active,.vt:active{transform:scale(.93)}
 @media(hover:none){.b:hover,.tab:hover,.vt:hover{transform:none}}
-/* 6: parallax layers */
 .px{will-change:transform}.orb,.gbg{position:absolute;pointer-events:none}.orb{border-radius:50%}
 .o1{width:520px;height:520px;left:-160px;top:-120px;background:radial-gradient(circle,rgba(69,198,245,.35),transparent 65%)}
 .o2{width:420px;height:420px;right:-120px;top:30%;background:radial-gradient(circle,rgba(47,111,220,.45),transparent 65%)}
 .o3{width:380px;height:380px;left:-100px;bottom:-100px;background:radial-gradient(circle,rgba(47,111,220,.2),transparent 65%)}
 .gbg{inset:-90px 0;opacity:.6;background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 15%,transparent 75%)}
 .hero .gbg{--gl:rgba(255,255,255,.07)}
-/* 4: grid-tile reveal */
 .rv{position:absolute;inset:0;z-index:3;display:grid;pointer-events:none;overflow:hidden}
 .rv b{display:block;background:var(--bg);box-shadow:inset 0 0 0 .5px var(--line);transform-origin:center}
 .rv.go b{animation:tOut .55s var(--ease) var(--d) forwards}
 @keyframes tOut{0%{transform:scale(1);opacity:1;background:var(--tint)}55%{opacity:.7}100%{transform:scale(0);opacity:0}}
-/* 2: loader */
 html.ld-lock{overflow:hidden}
 #ldr{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#12388f 0,#0a2a74 35%,#050f2e 100%);display:grid;place-items:center;transition:transform .75s cubic-bezier(.76,0,.24,1),opacity .6s .15s;animation:ldFail .01s 4s forwards}
 #ldr.out{transform:translateY(-100%);opacity:0}
@@ -190,7 +186,6 @@ html.ld-lock{overflow:hidden}
 @keyframes hfloat{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-6%) rotate(.8deg)}}
 @keyframes dotblink{0%,100%{transform:translateZ(6px) scale(1);opacity:1;box-shadow:0 0 14px 4px rgba(69,198,245,.85),0 0 34px 10px rgba(69,198,245,.45)}50%{transform:translateZ(6px) scale(.55);opacity:.3;box-shadow:0 0 5px 1px rgba(69,198,245,.4),0 0 12px 3px rgba(69,198,245,.2)}}
 @media(max-width:800px){.lap{max-width:280px}}
-/* thumbnails */
 .thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#0a2a74,#1448a8 55%,#2f6fdc);isolation:isolate}
 .thumb::before{content:attr(data-i);position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem;opacity:.55}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
@@ -201,39 +196,6 @@ html.ld-lock{overflow:hidden}
 .card.up .thumb{margin-bottom:14px}
 </style>
 <style id="statscta">
-/* ===== Stats strip ===== */
-.stats{position:relative;overflow:hidden;background:#07184d;padding:56px 0}
-.stats::before{content:"";position:absolute;inset:-60% -30%;background:radial-gradient(40% 50% at 20% 40%,rgba(47,111,220,.75),transparent 70%),radial-gradient(35% 45% at 75% 60%,rgba(69,198,245,.45),transparent 70%),radial-gradient(45% 55% at 50% 10%,rgba(20,72,168,.8),transparent 70%);animation:ambient 16s ease-in-out infinite alternate;will-change:transform;pointer-events:none}
-.stats>.w{position:relative}
-@keyframes ambient{from{transform:translate3d(-4%,0,0) rotate(0deg) scale(1)}to{transform:translate3d(5%,3%,0) rotate(6deg) scale(1.08)}}
-.sflow{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.6vw,18px)}
-.stats .box.scard{--sp:0;flex:1;min-width:0;padding:24px 12px;border:1.5px solid rgba(255,255,255,.28);border-radius:18px;background-color:rgba(7,24,77,.4);background-image:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(69,198,245,calc(var(--sp)*.28)),transparent 60%);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:center;transition:transform .45s var(--spring),box-shadow .3s var(--ease),border-color .3s,--sp .3s var(--ease);cursor:default}
-.stats .num{display:block;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 10%,#a9e4ff 55%,#45c6f5);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.06em}
-.stats .num-s{display:inline-block;overflow:visible;white-space:nowrap;padding:0 .12em .06em;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;line-height:1;letter-spacing:-.03em;background:linear-gradient(180deg,#fff 10%,#a9e4ff 55%,#45c6f5);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.stats .box.scard{overflow:visible}
-.stats .box.scard{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.stats .box.scard .num{align-self:stretch}
-.stats small{display:block;margin-top:10px;color:#cfe0ff;font-size:.95rem;font-weight:600;letter-spacing:.02em}
-.stats.pre .scard,.stats.pre .arr{opacity:0}
-.stats.in .scard{animation:statPop .7s var(--spring) backwards;animation-delay:calc(var(--i)*.15s)}
-.stats.in .num{animation:numKin .9s var(--ease) backwards;animation-delay:calc(var(--i)*.15s + .1s)}
-.stats.in .arr{animation:arrIn .6s var(--ease) backwards;animation-delay:calc(var(--i)*.15s + .1s)}
-@keyframes statPop{from{opacity:0;transform:translateY(26px) scale(.82)}to{opacity:1;transform:none}}
-@keyframes numKin{from{letter-spacing:.22em;opacity:0}to{letter-spacing:-.05em;opacity:1}}
-@keyframes arrIn{from{opacity:0}to{opacity:1}}
-.stats .scard:active{transform:scale(.94)}
-@media(hover:hover) and (pointer:fine){.stats .scard:hover{--sp:1;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px);border-color:rgba(69,198,245,.9);box-shadow:0 0 0 1px rgba(69,198,245,.55),0 0 30px rgba(69,198,245,.4),0 18px 36px -10px rgba(0,0,0,.55)}.stats .scard{transition-duration:.18s,.3s,.3s,.3s}.stats .scard:active{transform:scale(.94)}}
-/* flow connectors */
-.arr{position:relative;flex:none;width:clamp(30px,5vw,64px);height:24px}
-.arr::before{content:"";position:absolute;left:0;right:12px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,rgba(69,198,245,.12),rgba(69,198,245,.55))}
-.arr::after{content:"";position:absolute;top:50%;left:0;width:16px;height:6px;margin-top:-3px;border-radius:6px;background:linear-gradient(90deg,transparent,#fff,#45c6f5);box-shadow:0 0 12px 3px rgba(69,198,245,.8);opacity:0}
-.stats.in .arr::after{animation:flow 1.8s linear infinite;animation-delay:calc(var(--i)*.4s)}
-.arr>span{position:absolute;right:-2px;top:50%;transform:translateY(-52%);font-size:1.35rem;font-weight:800;line-height:1;color:var(--sky);text-shadow:0 0 10px rgba(69,198,245,.9)}
-.stats.in .arr>span{animation:nudge 1.8s ease-in-out infinite}
-@keyframes flow{0%{transform:translateX(-10%);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateX(220%);opacity:0}}
-@keyframes nudge{0%,100%{transform:translate(0,-52%)}50%{transform:translate(3px,-52%)}}
-@media(max-width:760px){.sflow{flex-direction:column;align-items:stretch}.sflow .arr{align-self:center;transform:rotate(90deg);width:44px;margin:4px 0}.stats .box.scard{padding:16px 12px}}
-/* ===== Choose Your Domain button ===== */
 .b.n.cta{position:relative;overflow:hidden;background-image:linear-gradient(110deg,#0b2a6b,#1d4ea8 30%,#2f6fdc 60%,#3f86ee 85%,#2f6fdc);background-size:250% 100%;animation:ctaFlow 6s ease-in-out infinite alternate;box-shadow:0 0 0 1px rgba(69,198,245,.35),0 8px 20px -4px rgba(47,111,220,.55),0 0 18px rgba(69,198,245,.3)}
 .b.n.cta::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg) translateX(-150%);pointer-events:none}
 .cta .ar{display:inline-block;font-style:normal;transition:transform .35s var(--spring)}
@@ -241,7 +203,6 @@ html.ld-lock{overflow:hidden}
 @keyframes shine{from{transform:skewX(-20deg) translateX(-150%)}to{transform:skewX(-20deg) translateX(520%)}}
 @media(hover:hover) and (pointer:fine){.b.n.cta:hover{box-shadow:0 0 0 1px rgba(69,198,245,.7),0 12px 28px -4px rgba(47,111,220,.75),0 0 32px rgba(69,198,245,.55)}.b.n.cta:hover::after{animation:shine .85s ease}.b.n.cta:hover .ar{transform:translateX(6px)}}
 .b.n.cta:active{transform:scale(.96)}
-/* ===== Domains heading: kinetic word reveal + gradient drift ===== */
 .kw{display:inline-block;overflow:hidden;vertical-align:top;font-style:normal;padding-bottom:.14em;margin-bottom:-.14em}
 .kwi{display:inline-block;font-style:normal}
 .kpre .kwi{transform:translateY(115%)}
@@ -252,8 +213,7 @@ html.ld-lock{overflow:hidden}
 @keyframes wdrift{0%,100%{background-position:0 0}50%{background-position:100% 0}}
 </style>
 <style id="stipcss">
-.stats .box.scard .num-s{display:inline-block;padding:0;white-space:nowrap;font-size:clamp(1.1rem,2.3vw,1.6rem);letter-spacing:-.01em;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#bfeeff;-webkit-text-fill-color:#bfeeff}
-.consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0 6px;color:var(--head);font-size:.92rem;font-weight:600;line-height:1.5}.consent input{margin-top:4px;flex:none}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0 6px;color:var(--head);font-size:.95rem;font-weight:600;line-height:1.5}.consent input{margin-top:4px;flex:none}
 </style>
 </head>
 <body>
@@ -284,10 +244,9 @@ const S={
 hero:()=>`<div class="hero"><div class="w"><div><h1>Learn. Build. <span>Demonstrate.</span></h1><p>Practical, project-based 3-month internships with real tasks and certificates. Learn from recorded lessons, build real work and show what you can do.</p><div class="ac"><a class="b o" href="#domains">Explore Domains →</a></div></div>
 <div class="lap"><svg viewBox="0 0 320 250" role="img" aria-label="Laptop showing the Hail logo"><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a6b"/><stop offset="1" stop-color="#2f6fdc"/></linearGradient></defs><rect x="40" y="20" width="240" height="160" rx="16" fill="#e8f1ff"/><rect x="50" y="30" width="220" height="140" rx="10" fill="url(#gs)"/><rect x="62" y="140" width="80" height="8" rx="4" fill="#45c6f5"/><rect x="62" y="154" width="130" height="8" rx="4" fill="#ffffff55"/><path d="M14 190h292l-18 28H32z" fill="#cfe0ff"/><rect x="262" y="20" width="44" height="44" rx="14" fill="#fff"/><text x="272" y="50" font-size="24">✓</text></svg>${H3D()}</div></div></div>`,
 trust:()=>`<div class="w fl"><div class="card"><div class="row" style="justify-content:space-between"><div><b style="color:var(--head)">Find your domain</b><div class="row" style="margin-top:8px">${["Cybersecurity","Digital Marketing"].map(d=>`<button class="tab hf ${DF==d?"on":""}" onclick="DF=DF=='${d}'?'All':'${d}';document.querySelectorAll('.hf').forEach(b=>b.classList.toggle('on',b.dataset.f==DF))" data-f="${d}">${d}</button>`).join("")}</div></div><a class="b n cta" href="#domains"><span>Choose Your Domain</span><i class="ar" aria-hidden="true">→</i></a></div></div>
-<div class="g trust" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${[["🎥","Recorded Video Lessons"],["📝","6 Practical Tasks"],["✅","Evaluated by Hail"],["🏅","4 Certificates"],["💰","Up to "+R+"2,000 Performance Reward"]].map(x=>`<div class="c"><div class="ic">${x[0]}</div>${x[1]}</div>`).join("")}</div></div>`,
-tasks:()=>`<section class="s t"><div class="w">${H("Your Tasks","Six Tasks, Rising","Difficulty","From guided exercises to a final project.")}<div class="g">${TK.map((x,i)=>`<div class="card"><span class="pl">Task ${i+1} · ${x[1]}</span><h3>${x[0]}</h3><p>Weight in your final score: <b style="color:var(--head)">${x[2]}</b></p></div>`).join("")}</div><div class="note">We value your process, what you tried and documented, as well as the result. Make a genuine attempt and you can still earn your certificates, even if some tasks are incorrect. Top 3 rewards have extra eligibility rules. See the <a href="#stipend">reward details</a>.</div></div></section>`,
-stats:()=>`<div class="band stats"><div class="w sflow">${[["3","","Months"],["6","","Tasks"],["4","","Certificates"],["2","","Stipend"]].map((x,i)=>`${i?`<span class="arr" aria-hidden="true" style="--i:${i}"><span>→</span></span>`:""}<div class="box scard" style="--i:${i}">${i==3?`<b class="num-s">Up to ₹2K</b>`:`<b class="num" data-to="${x[0]}" data-pre="${x[1]}">${x[1]}${x[0]}</b>`}<small>${x[2]}</small></div>`).join("")}</div></div>`,
-stip:()=>`<section class="s t"><div class="w"><div class="pan"><div class="eb" style="color:var(--sky)">Stipend</div><h2>Top 3 can earn <span>up to ${R}2,000</span></h2><p>1st: ${R}2,000 · 2nd: ${R}1,500 · 3rd: ${R}1,000. Awarded per track in each batch. Minimum scores and a short viva apply.</p><p><a class="b w" href="#stipend">View stipend rules →</a></p></div></div></section>`
+<div class="g trust" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${[["🎥","Recorded Video Lessons"],["📝","6 Practical Tasks"],["✅","Evaluated by Hail"],["🏅","3 Certificates + LOR for standout work"],["💰","Up to "+R+"2,000 Stipend"]].map(x=>`<div class="c"><div class="ic">${x[0]}</div>${x[1]}</div>`).join("")}</div></div>`,
+tasks:()=>`<section class="s t"><div class="w">${H("Your Tasks","Six Tasks, Rising","Difficulty","From guided exercises to a final project.")}<div class="g">${TK.map((x,i)=>`<div class="card"><span class="pl">Task ${i+1} · ${x[1]}</span><h3>${x[0]}</h3><p>Weight in your final score: <b style="color:var(--head)">${x[2]}</b></p></div>`).join("")}</div><div class="note">We value your process, what you tried and documented, as well as the result. Make a genuine attempt and you can still earn your certificates, even if some tasks are incorrect. Top 3 stipends have extra eligibility rules. See the <a href="#stipend">Stipend Rules</a>.</div></div></section>`,
+stip:()=>`<section class="s t"><div class="w"><div class="pan"><div class="eb" style="color:var(--sky)">Stipend</div><h2>Top 3 can earn <span>up to ${R}2,000</span></h2><p>1st: ${R}2,000 · 2nd: ${R}1,500 · 3rd: ${R}1,000. Awarded per track in each batch. Minimum scores and a short viva apply. Stipends are awarded only when a track has at least 50 paid students in that batch.</p><p><a class="b w" href="#stipend">View stipend rules →</a></p></div></div></section>`
 };
 function tg(){return TR.filter(t=>F=="All"||t.dom==F).map(tc).join("")}
 function setF(b){F=b.dataset.f;document.querySelectorAll(".tab[onclick]").forEach(x=>x.classList.toggle("on",x.dataset.f==F));$("#tkg").innerHTML=tg()}
@@ -295,46 +254,42 @@ const pg=(t,p)=>`<div class="hero" style="padding:44px 0 80px"><div class="w" st
 let RS=0;
 function regv(){const L=["Personal Info","Choose Track","Payment","Confirmation"];
 const body=[`<label>Full name</label><input placeholder="Your name"><label>Email</label><input type="email" placeholder="you@example.com"><label>Phone</label><input placeholder="Phone number"><label>College or current status</label><input placeholder="e.g. BBA final year, job seeker">`,
-`<label>Track</label><select>${TR.map(t=>`<option>${t.dom} – ${t.n}</option>`).join("")}</select><p>One track is ${R}599. A second track in the same domain makes it ${R}999 in total.</p>`,
+`<label>Track</label><select>${TR.map(t=>`<option>${t.dom} – ${t.n}</option>`).join("")}</select><p>One track is ${R}599. A second track in the same domain makes it ${R}999 in total. The second track starts after the first track's 3 months end.</p>`,
 `<div class="note" style="margin:0">Secure online payment will be connected in a later phase. No payment is taken on this page.</div>`,
 `<div class="note" style="margin:0">Your confirmation and dashboard access will appear here once accounts and payments are live.</div>`][RS];
 return `<div class="trk">${L.map((x,i)=>`<div class="st ${i==RS?"on":i<RS?"dn":""}"><b>${i+1}</b><span>${x}</span></div>`).join("")}</div><div class="g2" style="margin-top:22px;grid-template-columns:1.3fr 1fr"><div class="card"><h3>${L[RS]}</h3>${body}<div class="row" style="margin-top:20px">${RS?`<button class="b l" onclick="RS--;$('#rg').innerHTML=regv()">Back</button>`:""}${RS<3?`<button class="b o" onclick="RS++;$('#rg').innerHTML=regv()">Next →</button>`:`<button class="b o" aria-disabled="true" disabled>Confirm (coming soon)</button>`}</div></div>
 <div class="pan"><h3>Before You Start</h3><ul class="ck"><li>Active email and phone</li><li>Your chosen track</li><li>${R}599 payment</li><li>Google Drive account for submission</li></ul></div></div>`}
 const V={
-home:()=>S.hero()+S.trust()+(S.domains?S.domains():"")+S.tasks()+S.stats()+S.stip(),
-stipend:()=>pg("Stipend Rules","How the Top 3 rewards work, who qualifies and how winners are chosen.")+`<section class="s"><div class="w" style="max-width:860px"><h3>Amounts (per track, per batch)</h3><div class="g">${[["🥇","1st place",R+"2,000"],["🥈","2nd place",R+"1,500"],["🥉","3rd place",R+"1,000"]].map(x=>`<div class="card medal" style="text-align:center"><div class="ic" style="margin:0 auto 8px"><span class="md">${x[0]}</span></div><div class="sub">${x[1]}</div><div style="font-size:2rem;font-weight:800;color:var(--head);letter-spacing:-.03em">${x[2]}</div></div>`).join("")}</div>
-<h3 style="margin-top:34px">Minimum to qualify</h3><p>Submit all 6 tasks, get at least 6, 5, or 4 tasks correct for 1st, 2nd, or 3rd place respectively, and pass a short viva.</p>
+home:()=>S.hero()+S.trust()+(S.domains?S.domains():"")+S.tasks()+S.stip(),
+stipend:()=>pg("Stipend Rules","How the Top 3 stipends work, who qualifies and how winners are chosen.")+`<section class="s"><div class="w" style="max-width:860px"><h3>Amounts (per track, per batch)</h3><div class="g">${[["🥇","1st place",R+"2,000"],["🥈","2nd place",R+"1,500"],["🥉","3rd place",R+"1,000"]].map(x=>`<div class="card medal" style="text-align:center"><div class="ic" style="margin:0 auto 8px"><span class="md">${x[0]}</span></div><div class="sub">${x[1]}</div><div style="font-size:2rem;font-weight:800;color:var(--head);letter-spacing:-.03em">${x[2]}</div></div>`).join("")}</div>
+<h3 style="margin-top:34px">Batch</h3><p>Students who register for a track in the same calendar month form one batch.</p>
+<h3 style="margin-top:28px">Minimum batch size</h3><p>Stipends are awarded only when a track has at least 50 paid students in that batch.</p>
+<h3 style="margin-top:28px">Minimum to qualify</h3><p>Submit all 6 tasks, get at least 6, 5, or 4 tasks correct for 1st, 2nd, or 3rd place respectively, and pass a short viva.</p>
+<h3 style="margin-top:28px">What &ldquo;correct&rdquo; means</h3><p>For VAPT and Digital Marketing tasks, &lsquo;correct&rsquo; means the required method was followed with proper evidence. Finding a vulnerability or reaching a traffic target is not required.</p>
 <h3 style="margin-top:28px">Ranking &amp; ties</h3><p>Ranked by weighted score (10%, 10%, 15%, 15%, 20%, 30%). Ties are broken by the higher final-project score, followed by the higher viva score. Each student can win one position per track. If you enrol in two tracks, you compete separately in each track and can receive a stipend in both if you qualify in the Top 3 for each. A position is not awarded if nobody qualifies.</p>
 <h3 style="margin-top:28px">Certificates</h3><p>Students who don’t win a stipend can still earn certificates for a genuine attempt.</p>
-<h3 style="margin-top:28px">Payment timeline</h3><p>Paid within [15 days] of results.</p>
-<div class="note">These Stipend Rules form part of our <a href="#terms">Terms</a>. Items in [square brackets] are for the site owner to confirm.</div></div></section>`,
+<h3 style="margin-top:28px">Payment timeline</h3><p>Paid within 15 days of results.</p>
+<div class="note">These Stipend Rules form part of our <a href="#terms">Terms</a>.</div></div></section>`,
 register:()=>pg("Register","Preview of the registration flow. Accounts and payments come in later phases.")+`<section class="s"><div class="w" id="rg">${regv()}</div></section>`,
 dashboard:()=>pg("Student Dashboard","Preview with sample data. The real dashboard comes in a later phase.")+`<section class="s"><div class="w"><div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">SOC Analyst · sample progress</h3><b style="color:var(--head)">2 of 6 tasks</b></div><div class="pg" style="margin-top:12px"><i style="width:33%"></i></div></div>
-<div class="g2" style="margin-top:20px"><div class="card"><h3>Video lessons</h3>${["Welcome and how the track works","Reading logs and alerts","Building a detection mindset","Writing your report"].map((x,i)=>`<p style="margin:8px 0">${i?"🔒":"▶️"} ${x}</p>`).join("")}<p style="font-size:.85rem">Lessons unlock after payment is verified.</p></div>
+<div class="g2" style="margin-top:20px"><div class="card"><h3>Video lessons</h3>${["Welcome and how the track works","Reading logs and alerts","Building a detection mindset","Writing your report"].map((x,i)=>`<p style="margin:8px 0">${i?"🔒":"▶️"} ${x}</p>`).join("")}<p style="font-size:.9rem">Lessons unlock after payment is verified.</p></div>
 <div class="card"><h3>Submit PDF Link</h3><p>At the end of week 12, paste the Google Drive link to your single PDF.</p><label>Google Drive link</label><input placeholder="https://drive.google.com/…" disabled><div style="margin-top:16px"><button class="b o" aria-disabled="true" disabled>Submit PDF Link</button></div></div></div>
 <div class="g" style="margin-top:20px">${TK.map((x,i)=>`<div class="card"><span class="pill ${i<2?"dn":""}">${i<2?"Done":i==2?"In progress":"Not started"}</span><h3 style="margin-top:10px">Task ${i+1}: ${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div></div></section>`,
 contact:()=>pg("Contact","Questions? We would love to hear from you.")+`<section class="s"><div class="w"><div class="g2" style="grid-template-columns:1.3fr 1fr"><div class="card"><h3>Send a message</h3><label>Name</label><input><label>Email</label><input type="email"><label>Message</label><textarea rows="5"></textarea><div style="margin-top:16px"><button class="b o" disabled aria-disabled="true">Send Message (coming soon)</button></div></div><div style="display:grid;gap:16px">${[["📍","Address","134, Vallanattu, Block 19, Friends Street, Kumbalangi, Kochi, Ernakulam, Kerala – 682007"],["📞","Phone","+91 9292460798"],["✉️","Email",'<a href="mailto:hailtechnology.support@gmail.com" style="display:inline;overflow-wrap:anywhere">hailtechnology.support@gmail.com</a>']].map(x=>`<div class="card"><div class="ic">${x[0]}</div><b style="color:var(--head)">${x[1]}</b><br>${x[2]}</div>`).join("")}</div></div></div></section>`,
-pricing:()=>pg("Pricing","Simple one-time pricing in Indian rupees.")+`<section class="s"><div class="w"><div class="g2"><div class="card"><span class="pl">Single track</span><h2>${R}599</h2><ul class="ck"><li>3-month internship</li><li>Recorded lessons and six tasks</li><li>Evaluation and certificates</li></ul></div><div class="card" style="border:2px solid var(--blue)"><span class="pl">Same-domain combo</span><h2>${R}999</h2><ul class="ck"><li>Two tracks in one domain (6 months)</li><li>SOC Analyst + VAPT, or Social Media + SEO</li><li>Save ${R}199</li></ul></div></div><p style="text-align:center;margin-top:22px"><a class="b o" href="#checkout">Enrol Now</a></p></div></section>`,
-faq:()=>pg("FAQ","Quick answers about tracks, tasks and pricing.")+`<section class="s"><div class="w" style="max-width:780px">${[["Who is this for?","College students, freshers and job seekers who want practical experience and proof of work."],["How long is a track?","3 months. Two tracks in the same domain run for 6 months in total."],["How much does it cost?","Each track is ₹599. Two tracks in the same domain cost ₹999 in total."],["How do I submit my work?","Complete six tasks and submit one PDF through a Google Drive link at the end of week 12."],["What if some answers are wrong?","Make a genuine attempt and document your process. You still earn your certificates."],["Is there a stipend?","The top 3 in each track and batch can earn ₹2,000 (1st), ₹1,500 (2nd) or ₹1,000 (3rd) if they meet the eligibility rules and pass a short viva. See the <a href=\"#stipend\">Stipend Rules</a>."],["Do you promise a job?","No. We help you build and show real work. Outcomes depend on your effort."],["When can I register?","Accounts and payments are being built. [Launch date – to be added]"]].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div></section>`
+pricing:()=>pg("Pricing","Simple one-time pricing in Indian rupees.")+`<section class="s"><div class="w"><div class="g2"><div class="card"><span class="pl">Single track</span><h2>${R}599</h2><ul class="ck"><li>3-month internship</li><li>Recorded lessons and six tasks</li><li>Evaluation and certificates</li></ul></div><div class="card" style="border:2px solid var(--blue)"><span class="pl">Same-domain combo</span><h2>${R}999</h2><ul class="ck"><li>Two tracks in one domain (6 months)</li><li>The second track starts after the first track's 3 months end</li><li>SOC Analyst + VAPT, or Social Media + SEO</li><li>Save ${R}199</li></ul></div></div><p style="text-align:center;margin-top:22px"><a class="b o" href="#checkout">Enrol Now</a></p></div></section>`,
+faq:()=>pg("FAQ","Quick answers about tracks, tasks and pricing.")+`<section class="s"><div class="w" style="max-width:780px">${[["Who is this for?","College students, freshers and job seekers who want practical experience and proof of work."],["How long is a track?","3 months. With a same-domain combo, the second track starts after the first track's 3 months end (6 months in total)."],["How much does it cost?","Each track is ₹599. Two tracks in the same domain cost ₹999 in total."],["How do I submit my work?","Complete six tasks and submit one PDF through a Google Drive link at the end of week 12."],["What if some answers are wrong?","Make a genuine attempt and document your process. You still earn your certificates. For VAPT and Digital Marketing tasks, &lsquo;correct&rsquo; means the required method was followed with proper evidence. Finding a vulnerability or reaching a traffic target is not required."],["Is there a stipend?","The top 3 in each track and batch can earn ₹2,000 (1st), ₹1,500 (2nd) or ₹1,000 (3rd) if they meet the eligibility rules and pass a short viva. Stipends are awarded only when a track has at least 50 paid students in that batch. See the <a href=\"#stipend\">Stipend Rules</a>."],["Do you promise a job?","No. We help you build and show real work. Outcomes depend on your effort."],["When can I register?","You can sign up and enrol directly through our checkout page whenever tracks are open."]].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div></section>`
 };
-const LG=(t,p)=>pg(t,"Last updated: [date – to be added]")+`<section class="s"><div class="w"><p>${p}</p><div class="note">Placeholder. The full text will be written in a later phase.</div></div></section>`;
-V.terms=()=>LG("Terms and Conditions","This page will set out the rules for accounts, purchases, access to content, certificates, stipends and acceptable use.");
-V.privacy=()=>LG("Privacy Policy","This page will explain what personal data is collected, why, how it is protected and how to request changes or deletion.");
-V.refund=()=>LG("Refund Policy","This page will explain when refunds are available, how to request one and how long it takes.");
-const td=t=>`<div class="hero" style="padding:44px 0 80px"><div class="w" style="display:block"><p><a style="color:#fff" href="#domains">← All domains</a></p><span class="pl">${t.dom}</span><h1 style="font-size:clamp(2rem,6vw,3rem)">${t.i} ${t.n}</h1><p>${t.d}</p><p><b style="color:#fff">${R}599 · 3 months · 6 tasks</b></p><button class="b o" onclick="enrolGo('${t.id}')">Enrol – ${R}599</button> <span class="wvs" data-wv="${t.id}" data-c="b w"></span><p style="margin-top:10px"><a style="color:#fff" href="#checkout">Buying two tracks? Choose both at checkout</a></p></div></div><section class="s"><div class="w"><div class="g2"><div class="card"><h3>What you will learn</h3><ul class="ck">${t.l.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="card"><h3>Included</h3><ul class="ck"><li>Recorded video lessons</li><li>Six practical tasks</li><li>One PDF submission via Google Drive</li><li>Evaluation and certificates</li></ul></div></div><div class="ban">Take a second ${t.dom} track and pay ${R}999 for both.</div><p style="margin-top:14px">[Track-specific syllabus – to be added]</p></div></section>`;
+const td=t=>`<div class="hero" style="padding:44px 0 80px"><div class="w" style="display:block"><p><a style="color:#fff" href="#domains">← All domains</a></p><span class="pl">${t.dom}</span><h1 style="font-size:clamp(2rem,6vw,3rem)">${t.i} ${t.n}</h1><p>${t.d}</p><p><b style="color:#fff">${R}599 · 3 months · 6 tasks</b></p><button class="b o" onclick="enrolGo('${t.id}')">Enrol – ${R}599</button> <span class="wvs" data-wv="${t.id}" data-c="b w"></span><p style="margin-top:10px"><a style="color:#fff" href="#checkout">Buying two tracks? Choose both at checkout</a></p></div></div><section class="s"><div class="w"><div class="g2"><div class="card"><h3>What you will learn</h3><ul class="ck">${t.l.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="card"><h3>Included</h3><ul class="ck"><li>Recorded video lessons</li><li>Six practical tasks</li><li>One PDF submission via Google Drive</li><li>Evaluation and certificates</li></ul></div></div><div class="ban">Take a second ${t.dom} track and pay ${R}999 for both. The second track starts after the first track's 3 months end.</div></div></section>`;
 function route(){const h=(location.hash||"#home").slice(1);let v;
 if(h.startsWith("track-")){const t=TR.find(x=>x.id==h.slice(6));v=t?td(t):V.home()}else v=(V[h]||V.nf||V.home)();
 $("#app").innerHTML=v;const a=h.startsWith("track-")?"domains":h;document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.getAttribute("href")=="#"+a));
 $("#nav").classList.remove("open");$("#mb").setAttribute("aria-expanded","false");h=="domains"&&$("#domains")?$("#domains").scrollIntoView():scrollTo(0,0)}
-$("#ft").innerHTML=`<div class="w"><div class="g"><div><a class="logo" href="#home" style="margin-bottom:8px">${MK()}Hail Technology</a>Learn. Build. Demonstrate.</div><div><b>Tracks</b>${TR.map(t=>`<a href="#track-${t.id}">${t.n}</a>`).join("")}</div><div><b>Company</b><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#terms">Terms</a><a href="#privacy">Privacy Policy</a><a href="#refund">Refund Policy</a></div><div><b>Contact</b><a href="mailto:hailtechnology.support@gmail.com" style="display:inline;overflow-wrap:anywhere">hailtechnology.support@gmail.com</a><br>+91 9292460798</div></div><p style="margin-top:24px;opacity:.7">© 2026 Hail Technology. Cookie and data-handling notes will be added in a later phase.</p></div>`;
+$("#ft").innerHTML=`<div class="w"><div class="g"><div><a class="logo" href="#home" style="margin-bottom:8px">${MK()}Hail Technology</a>Learn. Build. Demonstrate.</div><div><b>Tracks</b>${TR.map(t=>`<a href="#track-${t.id}">${t.n}</a>`).join("")}</div><div><b>Company</b><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#terms">Terms</a><a href="#privacy">Privacy Policy</a><a href="#refund">Refund Policy</a></div><div><b>Contact</b><br><a href="mailto:hailtechnology.support@gmail.com" style="display:inline;overflow-wrap:anywhere">hailtechnology.support@gmail.com</a><br>+91 9292460798</div></div><p style="margin-top:24px;opacity:.85">© 2026 Hail Technology.</p></div>`;
 $("#mb").onclick=()=>{const o=$("#nav").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o)};
 addEventListener("hashchange",route);route();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script>
-/* ===== Hail Technology – Phase 2 auth =====
-   Paste your Supabase Project URL and ANON (public) key below.
-   Never put the service_role key here. */
 const SUPABASE_URL="https://aboqvegtqqyvbxmpustu.supabase.co",SUPABASE_ANON_KEY="sb_publishable_Gt_lIMRpNedQYK7-O8Mb9w_fEzp7i91";
 const CFG=!SUPABASE_URL.startsWith("YOUR_");
 const sb=CFG?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
@@ -371,8 +326,6 @@ if(sb)sb.auth.onAuthStateChange((_e,s)=>{USER=s?s.user:null;navAuth()});
 navAuth();route();
 </script>
 <script>
-/* ===== Hail Technology – Phase 3 student dashboard =====
-   All access control is enforced by Supabase RLS (Phase 2). This code only displays what the database returns. */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SL={submitted:"Submitted – awaiting review",under_review:"Under review",scored:"Scored"};
 const LINKRE=/^https:\/\/(drive|docs)\.google\.com\//i;
@@ -398,7 +351,7 @@ async function loadDash(){
 function subLine(s){return s?`${s.stipend_winner?"🏆 <b>Stipend winner</b> · ":""}Submission: <b style="color:var(--head)">${SL[s.status]||esc(s.status)}</b>${s.score!=null?` · Score <b style="color:var(--head)">${esc(s.score)} / 100</b>`:""}`:"No submission yet"}
 function dashList(){if(MYV)return myList();
  const{tracks,en,subs}=DASH,m=tracks.filter(t=>en.has(t.id)),l=tracks.filter(t=>!en.has(t.id));
- $("#dz").innerHTML=`<h2 style="font-size:1.7rem">My Tracks</h2>`+(m.length?`<div class="g2">${m.map(t=>`<div class="card pb"><span class="pl">${esc(t.domain)}</span><h3>${esc(t.title)}</h3><p>${subLine(subs[t.id])}</p><div class="cr"><button class="b n" onclick="openTrack('${esc(t.id)}')">Open →</button><span class="wvs" data-wv="${esc(t.slug)}" data-c="b l"></span></div></div>`).join("")}</div>`:`<div class="note" style="margin-top:0">You have no active tracks yet. Online payment opens in a later phase, and your tracks will unlock here once payment is verified.</div>`)
+ $("#dz").innerHTML=`<h2 style="font-size:1.7rem">My Tracks</h2>`+(m.length?`<div class="g2">${m.map(t=>`<div class="card pb"><span class="pl">${esc(t.domain)}</span><h3>${esc(t.title)}</h3><p>${subLine(subs[t.id])}</p><div class="cr"><button class="b n" onclick="openTrack('${esc(t.id)}')">Open →</button><span class="wvs" data-wv="${esc(t.slug)}" data-c="b l"></span></div></div>`).join("")}</div>`:`<div class="note" style="margin-top:0">You have no active tracks yet. Enrol in a track to unlock lessons and tasks here once payment is verified.</div>`)
  +(l.length?`<h2 style="font-size:1.7rem;margin-top:36px">Locked tracks</h2><div class="g2">${l.map(t=>`<div class="card pb" style="opacity:.9"><span class="pl">🔒 Locked</span><h3>${esc(t.title)}</h3><p>Lessons and tasks unlock after you enrol and payment is verified.</p><a class="vt" href="#track-${esc(t.slug)}">View Track <i>→</i></a><div class="art">🔒</div></div>`).join("")}</div>`:"");
 }
 function vid(u){
@@ -449,9 +402,6 @@ route();
 </script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
-/* ===== Hail Technology – Phase 4 checkout =====
-   The browser only says WHICH tracks. Price, order creation and verification all happen in Supabase edge functions.
-   No Razorpay secret exists in this file. */
 let PAYING=false;
 function toast(t){let d=$("#toast");if(!d){d=document.createElement("div");d.id="toast";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:92vw;background:#0b2a6b;color:#fff;border-radius:14px;padding:14px 20px;z-index:30;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3)";document.body.appendChild(d)}
  d.textContent=t;d.style.display=t?"block":"none"}
@@ -479,7 +429,6 @@ async function confirmPay(r){
   const{data,error}=await sb.functions.invoke("verify-payment",{body:{razorpay_order_id:r.razorpay_order_id,razorpay_payment_id:r.razorpay_payment_id,razorpay_signature:r.razorpay_signature}});
   if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch{}throw new Error(m)}
   let st=data.status;
-  // 'pending' = signature OK, waiting for Razorpay's webhook. Poll for the result for up to ~90 seconds.
   for(let i=0;i<30&&st!=="completed"&&st!=="duplicate";i++){
    await new Promise(s=>setTimeout(s,3000));
    const{data:q}=await sb.from("orders").select("status").eq("razorpay_order_id",r.razorpay_order_id).maybeSingle();
@@ -491,18 +440,14 @@ async function confirmPay(r){
   else toast("Your payment is received but still being confirmed. Check your dashboard in a few minutes, or contact support with payment ID "+r.razorpay_payment_id+".");
  }catch(x){payBusy(false);toast((x.message||"Verification failed")+". If money was deducted, contact support with payment ID "+r.razorpay_payment_id+".")}
 }
-/* Checkout page: choose up to two tracks. The total shown here is only an estimate; the server sets the real price. */
 V.checkout=()=>pg("Checkout","Choose one or two tracks. The final price is calculated securely on our server.")+`<section class="s"><div class="w" style="max-width:620px"><div class="card">${["Cybersecurity","Digital Marketing"].map(d=>`<h3 style="margin-top:8px">${d}</h3>${TR.filter(t=>t.dom==d).map(t=>`<label style="display:flex;gap:10px;align-items:center;color:var(--head);font-size:1rem;margin:8px 0"><input type="checkbox" class="ck2" value="${t.id}" style="width:auto" onchange="ckEst()"> ${t.i} ${t.n}</label>`).join("")}`).join("")}
-<p id="est" style="font-weight:700;color:var(--head)">Select a track</p><label class="consent"><input type="checkbox" id="ckc" required aria-required="true" style="width:auto" onchange="document.getElementById('ckm').textContent=''"><span>I have read the <a href="#terms" target="_blank" rel="noopener">Terms</a>, <a href="#stipend" target="_blank" rel="noopener">Stipend Rules</a> and <a href="#refund" target="_blank" rel="noopener">No-Refund Policy</a>.</span></label><div id="ckm" role="alert" style="color:#c0392b;font-weight:600;min-height:1.3em;margin-bottom:8px"></div><button class="b o paybtn" onclick="payGate()">Pay Securely with Razorpay</button><p style="margin-top:12px;font-size:.85rem">Two tracks in the same domain cost ${R}999 in total. Estimate only; the amount in the payment window is the amount you pay.</p></div></div></section>`;
+<p id="est" style="font-weight:700;color:var(--head)">Select a track</p><p style="font-size:.92rem;margin:8px 0 4px">Note: Stipends are awarded only when a track has at least 50 paid students in that batch.</p><label class="consent"><input type="checkbox" id="ckc" required aria-required="true" style="width:auto" onchange="document.getElementById('ckm').textContent=''"><span>I have read the <a href="#terms" target="_blank" rel="noopener">Terms</a>, <a href="#stipend" target="_blank" rel="noopener">Stipend Rules</a> and <a href="#refund" target="_blank" rel="noopener">No-Refund Policy</a>.</span></label><div id="ckm" role="alert" style="color:#c0392b;font-weight:600;min-height:1.3em;margin-bottom:8px"></div><button class="b o paybtn" onclick="payGate()">Pay Securely with Razorpay</button><p style="margin-top:12px;font-size:.9rem">Two tracks in the same domain cost ${R}999 in total. The second track starts after the first track's 3 months end. Estimate only; the amount in the payment window is the amount you pay.</p></div></div></section>`;
 function ckEst(){const c=[...document.querySelectorAll(".ck2:checked")].map(x=>TR.find(t=>t.id==x.value));
  const bad=c.length>2;let tot=0;for(const d of ["Cybersecurity","Digital Marketing"]){const n=c.filter(t=>t.dom==d).length;tot+=n==2?999:n*599}
  $("#est").textContent=c.length?(bad?"Please choose at most two tracks.":"Estimated total: "+R+tot):"Select a track"}
 route();
 </script>
 <script>
-/* ===== Hail Technology – Phase 5 admin page =====
-   Hiding this page is NOT the security. Every read and write below is enforced inside Supabase:
-   admin_* functions call is_admin(), and RLS limits table writes to admins. A non-admin gets errors. */
 const AW=[10,10,15,15,20,30];
 let AD={tab:"students",tracks:[],stu:[],sub:[]};
 const NT=(x)=>x===""||x==null?null:Number(x);
@@ -525,13 +470,11 @@ async function loadAdmin(){
 }
 function aTab(t){AD.tab=t;msg("");document.querySelectorAll(".at").forEach(b=>b.classList.toggle("on",b.dataset.t==t));
  $("#ap").innerHTML="<p>Loading…</p>";run({students:tStu,submissions:tSub,tracks:tTrk,lessons:tLes,tasks:tTsk,messages:tMsg}[t])}
-/* ---- Students ---- */
 async function tStu(){const{data,error}=await sb.rpc("admin_students");if(error)throw error;AD.stu=data;
  $("#ap").innerHTML=`<input id="sq" placeholder="Search name or email" oninput="rStu()"><div class="tb" style="margin-top:14px"><table><thead><tr><th>Name</th><th>Email</th><th>College</th><th>Enrollments</th></tr></thead><tbody id="sb2"></tbody></table></div><p id="sn"></p>`;rStu()}
 function rStu(){const q=($("#sq").value||"").toLowerCase(),L=AD.stu.filter(s=>((s.full_name||"")+" "+s.email).toLowerCase().includes(q));
  $("#sb2").innerHTML=L.map(s=>`<tr><td>${esc(s.full_name||"—")}</td><td>${esc(s.email)}</td><td>${esc(s.college||"—")}</td><td>${(s.enrollments||[]).map(e=>`${esc(e.track)} <span class="pill ${e.status=="active"?"dn":""}">${esc(e.status)}</span>`).join("<br>")||"—"}</td></tr>`).join("");
  $("#sn").textContent=L.length+" of "+AD.stu.length+" students"}
-/* ---- Submissions + scoring ---- */
 async function tSub(){const{data,error}=await sb.rpc("admin_submissions");if(error)throw error;AD.sub=data;
  $("#ap").innerHTML=`<div class="row"><select id="sf" onchange="rSub()" style="width:auto"><option value="">All statuses</option><option value="submitted">Submitted</option><option value="under_review">Under review</option><option value="scored">Scored</option></select></div><div id="sl" style="margin-top:16px;display:grid;gap:16px"></div>`;rSub()}
 function safeLink(u){try{const x=new URL(u);return x.protocol==="https:"?x.href:null}catch{return null}}
@@ -553,7 +496,6 @@ function saveSub(i,b){run(async()=>{
  try{const{error}=await sb.rpc("admin_set_scores",{p_submission:i,p_task_scores:ts,p_final:fin,p_status:$("#s"+i+"st").value,p_winner:$("#s"+i+"w").checked});
   if(error)throw error;const m=$("#m"+i);m.textContent="Saved ✓";setTimeout(()=>m.textContent="",2500)}
  finally{b.disabled=false}})}
-/* ---- Tracks ---- */
 const tkForm=(t)=>{const k=t?t.id:"new";return `<div class="card"><h3>${t?esc(t.title):"Add a track"}</h3><div class="g" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
  <div><label for="k${k}s">Slug</label><input id="k${k}s" value="${esc(t?.slug)}"></div><div><label for="k${k}d">Domain</label><input id="k${k}d" value="${esc(t?.domain)}"></div>
  <div><label for="k${k}t">Title</label><input id="k${k}t" value="${esc(t?.title)}"></div><div><label for="k${k}p">Price (₹, display only)</label><input id="k${k}p" type="number" min="0" value="${esc(t?.price_inr??599)}"></div></div>
@@ -565,7 +507,6 @@ function saveTrk(k){run(async()=>{const g=x=>$("#k"+k+x),row={slug:g("s").value.
  if(!row.slug||!row.domain||!row.title)throw new Error("Slug, domain and title are required");
  const q=k=="new"?sb.from("tracks").insert(row):sb.from("tracks").update(row).eq("id",k);
  const{error}=await q;if(error)throw error;const t=await sb.from("tracks").select("*").order("title");AD.tracks=t.data;msg("Saved ✓",1);tTrk()})}
-/* ---- Lessons ---- */
 async function tLes(){$("#ap").innerHTML=trSel("lt","rLes()")+`<div id="ll" style="margin-top:16px"></div>`;rLes()}
 async function rLes(){run(async()=>{const id=$("#lt").value;if(!id)return;const{data,error}=await sb.from("lessons").select("*").eq("track_id",id).order("order");if(error)throw error;
  const row=l=>{const k=l?l.id:"new";return `<div class="card" style="margin-bottom:12px"><div class="g" style="grid-template-columns:90px 1fr 2fr"><div><label>Order</label><input id="l${k}o" type="number" min="1" value="${esc(l?.order??data.length+1)}"></div><div><label>Title</label><input id="l${k}t" value="${esc(l?.title)}"></div><div><label>Video URL (https)</label><input id="l${k}v" value="${esc(l?.video_url)}"></div></div>
@@ -576,7 +517,6 @@ function saveLes(k){run(async()=>{const g=x=>$("#l"+k+x),row={title:g("t").value
  const q=k=="new"?sb.from("lessons").insert({...row,track_id:$("#lt").value}):sb.from("lessons").update(row).eq("id",k);
  const{error}=await q;if(error)throw error;msg("Saved ✓",1);rLes()})}
 function delRow(tb,id,re){if(!confirm("Delete this item? This cannot be undone."))return;run(async()=>{const{error}=await sb.from(tb).delete().eq("id",id);if(error)throw error;msg("Deleted",1);window[re]()})}
-/* ---- Tasks ---- */
 async function tTsk(){$("#ap").innerHTML=trSel("tt","rTsk()")+`<div id="tl" style="margin-top:16px"></div>`;rTsk()}
 async function rTsk(){run(async()=>{const id=$("#tt").value;if(!id)return;const{data,error}=await sb.from("tasks").select("*").eq("track_id",id);if(error)throw error;
  $("#tl").innerHTML=[1,2,3,4,5,6].map(n=>{const t=data.find(x=>x.task_number==n);return `<div class="card" style="margin-bottom:12px"><h3>Task ${n} · ${AW[n-1]}%</h3><label for="q${n}t">Title</label><input id="q${n}t" value="${esc(t?.title)}"><label for="q${n}i">Instructions</label><textarea id="q${n}i" rows="4">${esc(t?.instructions)}</textarea>
@@ -584,7 +524,6 @@ async function rTsk(){run(async()=>{const id=$("#tt").value;if(!id)return;const{
 function saveTsk(n){run(async()=>{const title=$("#q"+n+"t").value.trim();if(!title)throw new Error("A title is required");
  const{error}=await sb.from("tasks").upsert({track_id:$("#tt").value,task_number:n,title,instructions:$("#q"+n+"i").value},{onConflict:"track_id,task_number"});
  if(error)throw error;msg("Task "+n+" saved ✓",1);rTsk()})}
-/* ---- Admin link in the nav (convenience only) ---- */
 let admRun=0;
 async function adminNav(s){const run=++admRun,clear=()=>document.querySelectorAll("#adm").forEach(e=>e.remove());if(!s){clear();return}
   const{data}=await sb.from("user_roles").select("role").eq("user_id",s.user.id).eq("role","admin").maybeSingle();
@@ -594,21 +533,18 @@ if(sb)sb.auth.onAuthStateChange((_e,s)=>{setTimeout(()=>adminNav(s),0)});
 route();
 </script>
 <script>
-/* ===== Hail Technology – Phase 6 policies and polish =====
-   EDIT THE COMPANY DETAILS HERE. They fill the footer, contact page and policies automatically. */
 const CO={legal:"Hail Technology",brand:"Hail Technology",email:"<a href=\"mailto:hailtechnology.support@gmail.com\" style=\"display:inline;overflow-wrap:anywhere\">hailtechnology.support@gmail.com</a>",phone:"+91 9292460798",
- address:"134, Vallanattu, Block 19, Friends Street, Kumbalangi, Kochi, Ernakulam, Kerala – 682007",grievance:"[Grievance Officer name and email – to be added]",
- city:"Kochi, Kerala",updated:"[date – to be added]"};
-/* Numbers in [square brackets] below are suggestions for you to confirm or change. */
+ address:"134, Vallanattu, Block 19, Friends Street, Kumbalangi, Kochi, Ernakulam, Kerala – 682007",grievance:"Nygil Antony, <a href=\"mailto:hailtechnology.support@gmail.com\" style=\"display:inline;overflow-wrap:anywhere\">hailtechnology.support@gmail.com</a>",
+ city:"Kochi, Kerala",updated:"December 31, 2026"};
 const POL={
 terms:["Terms and Conditions",`These terms explain how ${CO.brand} works. By creating an account or buying a track you agree to them.`,[
-["1. Who we are",`${CO.brand} is run by ${CO.legal}. We offer recorded, project-based training programmes called “tracks”. In these terms, “we” and “us” mean ${CO.legal}, and “you” means the student.`],
+["1. Who we are",`Hail Technology is a sole proprietorship run by Nygil Antony and registered as an MSME on the Udyam portal. We offer recorded, project-based training programmes called “tracks”. In these terms, “we” and “us” mean ${CO.legal}, and “you” means the student.`],
 ["2. Your account",`You must give correct information and keep your password private. If you are under 18, a parent or guardian must agree to these terms for you. You are responsible for everything done through your account. Please do not share your login with anyone.`],
-["3. Tracks and access",`Each track is a 3-month internship made of recorded lessons and six practical tasks. Access starts only after your payment is confirmed and lasts 3 months from the date of purchase. Buying two tracks in the same domain is a combo that runs for 6 months in total (3 months for the first track and 3 months for the second track). If you purchase two tracks, each track must be submitted before its own 3-month deadline. We may update lessons and tasks to keep them current.`],
+["3. Tracks and access",`Each track is a 3-month internship made of recorded lessons and six practical tasks. Access starts only after your payment is confirmed and lasts 3 months from the date of purchase. Buying two tracks in the same domain is a combo that runs for 6 months in total. The second track starts after the first track's 3 months end. We may update lessons and tasks to keep them current.`],
 ["4. Prices and payment",`Prices are in Indian rupees (₹). A single track costs ₹599 and two tracks in the same domain cost ₹999 in total, inclusive of all applicable taxes. The price is always calculated by our server at checkout. Payments are handled by Razorpay. We never see or store your card or UPI details.`],
 ["5. Tasks, submissions and evaluation",`At the end of week 12 you submit one PDF with all six tasks, shared through a Google Drive link. You must do your own work. You may use AI tools, but you must be honest about how you used them and explain your own thinking. We score your tasks and give a final score. Marks reward your process, what you tried and documented, as well as the result.`],
-["6. Certificates",`Make a genuine attempt at the tasks with a clear report and you earn the certificates, even if some answers are wrong. We offer a Training Completion Certificate, an Internship Completion Certificate, an Experience Certificate and, at our discretion, a Letter of Recommendation. The Experience Certificate states only verified activity dates and hours worked. Certificates may be withdrawn if work is copied or dishonest.`],
-["7. Stipend",`The Stipend Rules form part of these Terms. See the <a href="#stipend">Stipend Rules</a> for the current reward tiers (₹2,000 / ₹1,500 / ₹1,000), eligibility, and tie-break rules.`],
+["6. Certificates",`Make a genuine attempt at the tasks with a clear report and you earn the certificates, even if some answers are wrong. We offer a Training Completion Certificate, an Internship Completion Certificate, an Experience Certificate and, for standout work at our discretion, a Letter of Recommendation. The Experience Certificate states only verified activity dates and hours worked. Certificates may be withdrawn if work is copied or dishonest.`],
+["7. Stipend",`The Stipend Rules form part of these Terms. See the <a href="#stipend">Stipend Rules</a> for the current stipend tiers (₹2,000 / ₹1,500 / ₹1,000), eligibility, minimum batch size (50 paid students per track per batch), and tie-break rules.`],
 ["8. Acceptable use",`Do not share, copy, record or resell our videos or tasks. Do not cheat, copy other students, or try to break into or disrupt our systems. Our cybersecurity tracks teach skills that must be used only on systems you own or have written permission to test, and only within the law. We may suspend accounts that break these rules.`],
 ["9. Our content and your work",`The lessons, tasks and website belong to us. Your submissions belong to you. You allow us to use them to evaluate you and to keep records. We will not publish your work or name without your permission.`],
 ["10. No guarantee of jobs or results",`We help you build and show practical skills. We do not promise a job, an interview, a salary or any particular outcome.`],
@@ -621,22 +557,21 @@ privacy:["Privacy Policy",`This policy explains what personal information ${CO.b
 ["2. What we collect",`Account details: your name, email address, phone number and college or status, and a password (stored in scrambled form by our provider, so we cannot read it). Learning records: your enrollments, task submissions (the Google Drive link you paste), scores and certificates. Payment records: Razorpay order and payment IDs, amounts and status. We do not receive your card, bank or UPI details. Messages you send us through the contact form. Basic technical data such as your browser type and IP address in server logs.`],
 ["3. Why we use it",`To create your account and log you in, to unlock the tracks you paid for, to evaluate your work and issue certificates and stipends, to process payments and prevent fraud, to reply to you, and to keep legal and accounting records. We rely on your consent and on what is needed to provide the service you bought.`],
 ["4. Who we share it with",`Only service providers who help us run the platform: Supabase (database, login and hosting), Razorpay (payments), and Google (fonts, and the Drive files that you choose to share with us). We do not sell your data and we do not use it for advertising. We may share information if the law requires it.`],
-["5. Cookies and browser storage",`We use only essential browser storage: to keep you logged in, to remember that you dismissed the cookie notice, and to run the secure payment window. We do not use advertising or tracking cookies. [Update this section if you add analytics.]`],
-["6. How long we keep it",`We keep your account data while your account is active. We keep payment and certificate records for [7 years] for tax and legal reasons. Contact messages are kept for [12 months]. You can ask us to delete your account earlier.`],
+["5. Cookies and browser storage",`We use only essential browser storage: to keep you logged in, to remember that you dismissed the cookie notice, and to run the secure payment window. We do not use advertising or tracking cookies.`],
+["6. How long we keep it",`We keep your account data while your account is active. We keep payment and certificate records for 7 years for tax and legal reasons. Contact messages are kept for 12 months. You can ask us to delete your account earlier.`],
 ["7. Security",`Data is sent over encrypted connections and protected by access rules so students can only see their own records. Only authorised staff can see student data. No system is perfectly secure, so please use a strong, unique password.`],
-["8. Your rights",`You may ask to see, correct or delete your data, withdraw your consent, or make a complaint. Email ${CO.email}. We will reply within [30 days]. Deleting data may mean we can no longer give you access or certificates, and we may keep records the law requires.`],
+["8. Your rights",`You may ask to see, correct or delete your data, withdraw your consent, or make a complaint. Email ${CO.email}. We will reply within 30 days. Deleting data may mean we can no longer give you access or certificates, and we may keep records the law requires.`],
 ["9. Children",`If you are under 18, a parent or guardian must agree before you sign up. Contact us if you believe a child’s data was given without that consent.`],
-["10. Where data is stored",`Our provider may store data on servers outside India [confirm your Supabase region]. We choose providers that protect data to a reasonable standard.`],
+["10. Where data is stored",`Our provider may store data on servers outside India. We choose providers that protect data to a reasonable standard.`],
 ["11. Changes and complaints",`We will post any changes here. Grievance Officer: ${CO.grievance}.`]]],
 refund:["Refund Policy",`Our tracks are recorded digital content that you can start using as soon as payment is confirmed. For this reason, we do not provide refunds once you are enrolled. This is our No-Refund Policy, and you confirm that you have read it at checkout.`,[
 ["1. No refunds once enrolled",`Once your payment is confirmed and your track is unlocked, all payments are final. We do not offer refunds or cancellations, including for change of mind, lack of time, or not completing the track. This applies to single tracks and to combo purchases.`],
 ["2. Not winning a stipend",`Not winning a stipend does not qualify for a refund.`],
-["3. Payment problems (handled by support)",`If money leaves your account but the payment fails, your bank or Razorpay normally reverses it automatically within [5–7 working days]. If you are charged twice for the same track by mistake, or your payment succeeded but your track is not unlocked within [24 hours], please contact support. We will check your payment and fix your access or resolve the accidental charge. This is not a refund for change of mind.`],
-["4. How to contact support",`Email ${CO.email} from your registered email address. Include your name, the track and your Razorpay payment ID. We will reply within [3 working days].`]]]};
-const legalPage=k=>{const p=POL[k];return pg(p[0],"Last updated: "+(k==="terms"?"December 30, 2026":CO.updated))+`<section class="s"><div class="w" style="max-width:780px"><p style="font-size:1.1rem">${p[1]}</p>${p[2].map(s=>`<h3 style="margin-top:28px">${s[0]}</h3><p>${s[1]}</p>`).join("")}<div class="note">Draft text for the site owner to review. Items in [square brackets] need your confirmation, and a legal professional should check these pages before launch.</div></div></section>`};
+["3. Payment problems (handled by support)",`If money leaves your account but the payment fails, your bank or Razorpay normally reverses it automatically within 5–7 working days. If you are charged twice for the same track by mistake, or your payment succeeded but your track is not unlocked within 24 hours, please contact support. We will check your payment and fix your access or resolve the accidental charge. This is not a refund for change of mind.`],
+["4. How to contact support",`Email ${CO.email} from your registered email address. Include your name, the track and your Razorpay payment ID. We will reply within 3 working days.`]]]};
+const legalPage=k=>{const p=POL[k];return pg(p[0],"Last updated: "+CO.updated)+`<section class="s"><div class="w" style="max-width:780px"><p style="font-size:1.1rem">${p[1]}</p>${p[2].map(s=>`<h3 style="margin-top:28px">${s[0]}</h3><p>${s[1]}</p>`).join("")}</div></section>`};
 V.terms=()=>legalPage("terms");V.privacy=()=>legalPage("privacy");V.refund=()=>legalPage("refund");
 V.nf=()=>pg("Page not found","We couldn’t find that page.")+`<section class="s"><div class="w"><a class="b o" href="#home">Back to Home</a></div></section>`;
-/* ---- Contact page (working form) ---- */
 V.contact=()=>pg("Contact","Questions? We would love to hear from you.")+`<section class="s"><div class="w"><div class="g2" style="grid-template-columns:1.3fr 1fr"><div class="card"><h3>Send a message</h3><div id="cm" role="alert" style="font-weight:600"></div><label for="cn">Name</label><input id="cn" maxlength="100"><label for="ce">Email</label><input id="ce" type="email" maxlength="200"><label for="cx">Message</label><textarea id="cx" rows="5" maxlength="2000"></textarea><div style="margin-top:16px"><button class="b o" id="cb" onclick="sendMsg()">Send Message</button></div></div><div style="display:grid;gap:16px">${[["📍","Address",CO.address],["📞","Phone",CO.phone],["✉️","Email",CO.email]].map(x=>`<div class="card"><div class="ic">${x[0]}</div><b style="color:var(--head)">${x[1]}</b><br>${x[2]}</div>`).join("")}</div></div></div></section>`;
 let SENT=0;
 async function sendMsg(){const m=$("#cm"),say=(t,ok)=>{m.textContent=t;m.style.color=ok?"var(--blue)":"#c0392b"};
@@ -649,25 +584,21 @@ async function sendMsg(){const m=$("#cm"),say=(t,ok)=>{m.textContent=t;m.style.c
   SENT=Date.now();say("Thank you. Your message has been sent.",1);$("#cx").value=""}
  catch(_){say("Sorry, your message could not be sent. Please try again or email us.")}
  b.disabled=false;b.textContent="Send Message"}
-/* ---- Admin: Messages tab ---- */
 async function tMsg(){const{data,error}=await sb.from("contact_messages").select("*").order("created_at",{ascending:false}).limit(100);if(error)throw error;
  $("#ap").innerHTML=data.length?`<div style="display:grid;gap:14px">${data.map(r=>`<div class="card"><b style="color:var(--head)">${esc(r.name)}</b> · ${esc(r.email)} · ${esc(new Date(r.created_at).toLocaleString())}<p style="white-space:pre-wrap">${esc(r.message)}</p><button class="b l" onclick="delRow('contact_messages','${esc(r.id)}','tMsg')">Delete</button></div>`).join("")}</div>`:"<p>No messages yet.</p>"}
-/* ---- Footer ---- */
-$("#ft").innerHTML=`<div class="w"><div class="g"><div><a class="logo" href="#home" style="margin-bottom:8px">${MK()}${CO.brand}</a>Learn. Build. Demonstrate.<br><span style="opacity:.8">${CO.legal}</span></div>
+$("#ft").innerHTML=`<div class="w"><div class="g"><div><a class="logo" href="#home" style="margin-bottom:8px">${MK()}${CO.brand}</a>Learn. Build. Demonstrate.</div>
 <div><b>Tracks</b>${TR.map(t=>`<a href="#track-${t.id}">${t.n}</a>`).join("")}</div>
 <div><b>Company</b><a href="#domains">Domains</a><a href="#stipend">Stipend</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
 <div><b>Legal</b><a href="#terms">Terms</a><a href="#privacy">Privacy Policy</a><a href="#refund">Refund Policy</a></div>
 <div><b>Contact</b><br>${CO.email}<br>${CO.phone}<br>${CO.address}<br><a href="#contact" style="margin-top:6px">Contact form →</a></div></div>
 <p style="margin:24px 0 6px"><b>Cookies:</b> we use only essential browser storage to keep you logged in and run secure payments. No advertising cookies.</p>
 <p style="margin:0 0 6px"><b>Your data:</b> stored securely with Supabase. Payments are handled by Razorpay, so we never see your card details. We do not sell your data. See our <a style="display:inline;text-decoration:underline" href="#privacy">Privacy Policy</a>.</p>
-<p style="margin:12px 0 0;opacity:.7">© 2026 ${CO.brand}. All rights reserved.</p></div>`;
-/* ---- Cookie notice (essential-only) ---- */
+<p style="margin:12px 0 0;opacity:.85">© 2026 ${CO.brand}. All rights reserved.</p></div>`;
 (function(){let seen=0;try{seen=localStorage.getItem("hail_cn")}catch(_){}
  if(seen)return;const d=document.createElement("div");d.setAttribute("role","region");d.setAttribute("aria-label","Cookie notice");
- d.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:18px;padding:14px 18px;z-index:25;box-shadow:0 8px 24px rgba(11,42,107,.25);font-size:.9rem";
+ d.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:18px;padding:14px 18px;z-index:25;box-shadow:0 8px 24px rgba(11,42,107,.25);font-size:.95rem";
  d.innerHTML=`We use only essential browser storage (login and payments). No ads or tracking. <a href="#privacy">Learn more</a> <button class="b n" style="padding:6px 16px;margin-left:8px">Got it</button>`;
  d.querySelector("button").onclick=()=>{try{localStorage.setItem("hail_cn","1")}catch(_){}d.remove()};document.body.appendChild(d)})();
-/* ---- Global error safety nets ---- */
 addEventListener("unhandledrejection",e=>{console.error(e.reason);toast("Something went wrong. Please refresh and try again.");setTimeout(()=>toast(""),5000)});
 addEventListener("error",e=>{if(e.message){console.error(e.error||e.message);toast("Something went wrong. Please refresh and try again.");setTimeout(()=>toast(""),5000)}});
 addEventListener("offline",()=>toast("You are offline. Please check your connection."));
@@ -675,24 +606,21 @@ addEventListener("online",()=>toast(""));
 route();
 </script>
 <script>
-/* ===== Domains catalog + purchased-only Tracks view ===== */
 const DM=[{n:"Cybersecurity",i:"🛡️",d:"Monitor, detect and test systems for security weaknesses.",on:1},{n:"Digital Marketing",i:"📣",d:"Grow audiences and help websites get found online.",on:1},{n:"Web Development",i:"💻",d:"Build real websites and web apps.",on:0},{n:"Data Analytics & AI",i:"📊",d:"Turn data into insight with analytics and AI tools.",on:0}];
 const IMG={soc:"images/soc-analyst.jpg",vapt:"images/vapt.jpg",social:"images/social-media-marketing.jpg",seo:"images/seo-search-marketing.jpg","Web Development":"images/web-development.jpg","Data Analytics & AI":"images/data-analytics-ai.jpg"};
 const thumb=(src,alt,ico,href)=>{const a=alt.replace(/&/g,"&amp;"),im=`<img src="${src}" alt="${a}" loading="lazy" onerror="this.style.display='none'">`;return href?`<a class="thumb" href="${href}" data-i="${ico}" aria-label="${a}">${im}</a>`:`<div class="thumb" data-i="${ico}">${im}</div>`};
-S.domains=()=>`<section class="s t" id="domains"><div class="w">${H("Hail Domains","Choose Your","Domain","Pick a domain, then choose the track you want to build in.")}<div class="row" style="justify-content:center;margin-bottom:22px">${["All","Cybersecurity","Digital Marketing","Coming Soon"].map(d=>`<button class="tab dtab ${DF==d?"on":""}" data-f="${d}" onclick="setDF(this)">${d}</button>`).join("")}</div><div class="g2" id="dmg">${dg()}</div><div class="ban">Take two tracks in the same domain as a combo for ${R}999 (6 months in total).</div></div></section>`;
+S.domains=()=>`<section class="s t" id="domains"><div class="w">${H("Hail Domains","Choose Your","Domain","Pick a domain, then choose the track you want to build in.")}<div class="row" style="justify-content:center;margin-bottom:22px">${["All","Cybersecurity","Digital Marketing","Coming Soon"].map(d=>`<button class="tab dtab ${DF==d?"on":""}" data-f="${d}" onclick="setDF(this)">${d}</button>`).join("")}</div><div class="g2" id="dmg">${dg()}</div><div class="ban">Take two tracks in the same domain as a combo for ${R}999 (6 months in total). The second track starts after the first track's 3 months end.</div></div></section>`;
 function dg(){const L=DM.filter(d=>DF=="All"?1:DF=="Coming Soon"?!d.on:d.on&&d.n==DF);return L.map(d=>d.on?actCard(d):soonCard(d)).join("")||"<p>Nothing to show.</p>"}
 function actCard(d){return `<div class="card"><div class="art" style="top:16px;bottom:auto">${d.i}</div><span class="pl">Available now</span><h3 style="padding-right:80px">${d.n}</h3><p style="padding-right:70px">${d.d}</p><p style="color:var(--head);font-weight:700">3 months · 6 tasks · ${R}599 each, or ${R}999 combo</p><div class="tg2">${TR.filter(t=>t.dom==d.n).map(t=>`<div class="tk">${thumb(IMG[t.id],t.n,t.i,"#track-"+t.id)}<div class="tkb"><span>${t.i} ${t.n}</span><a class="vt in" href="#track-${t.id}">View Track <i>→</i></a></div></div>`).join("")}</div></div>`}
 function soonCard(d){return `<div class="card up">${thumb(IMG[d.n],d.n,d.i)}<span class="cs">Coming Soon</span><h3 style="margin-top:12px">${d.n}</h3><p>${d.d}</p><p>We’re preparing this domain.</p></div>`}
 function setDF(b){DF=b.dataset.f;document.querySelectorAll(".dtab").forEach(x=>x.classList.toggle("on",x.dataset.f==DF));$("#dmg").innerHTML=dg()}
 V.domains=()=>V.home();
-/* Tracks = only what the student has bought. Reuses the dashboard loader (Supabase RLS decides what is returned). */
 V.tracks=()=>{MYV=true;setTimeout(loadDash,0);return pg("My Tracks","Your purchased tracks, grouped by domain.")+`<section class="s"><div class="w" id="dz"><p>Loading your tracks…</p></div></section>`};
 function myList(){const{tracks,en,subs}=DASH,m=tracks.filter(t=>en.has(t.id));
  $("#dz").innerHTML=m.length?`<div class="g2">${m.map(t=>{const x=TR.find(y=>y.id==t.slug);return `<div class="card pb"><span class="pl">${esc(t.domain)}</span><h3>${esc(t.title)}</h3><p>${subLine(subs[t.id])}</p><div class="cr"><button class="b n" onclick="openTrack('${esc(t.id)}')">${subs[t.id]?"Continue":"Open"} →</button><span class="wvs" data-wv="${esc(t.slug)}" data-c="b l"></span></div><div class="art">${x?x.i:"🎓"}</div></div>`}).join("")}</div>`:`<div class="card empty"><div class="ic">📚</div><h3>You haven’t enrolled in any track yet</h3><p>Explore our domains and pick a track to get started.</p><a class="b o" href="#domains">Explore Domains</a></div>`}
 route();
 </script>
 <script>
-/* ===== Watch Video visibility (logged in AND owns that track) + header scroll state ===== */
 async function syncOwned(){
  const next=new Set();
  try{if(sb){const{data:{session}}=await sb.auth.getSession();
@@ -700,7 +628,6 @@ async function syncOwned(){
    (data||[]).forEach(r=>{if(r.tracks&&r.tracks.slug)next.add(r.tracks.slug)})}}}catch(_){}
  OWNED=next;watchSync();
 }
-/* Placeholders (.wvs) are filled with the button only for owned tracks, and emptied otherwise, so it is not rendered at all when not allowed. */
 function watchSync(){document.querySelectorAll(".wvs").forEach(e=>{
  const ok=OWNED.has(e.dataset.wv);
  if(ok&&!e.firstChild){const b=document.createElement("button");b.className=e.dataset.c||"b l";b.textContent="▶ Watch Video";b.onclick=()=>watchVideo(e.dataset.wv);e.appendChild(b)}
@@ -715,14 +642,10 @@ syncOwned();
 addEventListener("scroll",()=>document.querySelector("header").classList.toggle("sc",scrollY>8),{passive:true});
 </script>
 <script>
-/* ===== Motion layer: parallax, grid-tile reveal, tilt + spotlight, 3D H tilt =====
-   Pure CSS + Canvas + IntersectionObserver. Does not touch auth, payments, routing or data code. */
 (function(){
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
 const app=document.getElementById("app");
 let LAY=[],pd=true;
-
-/* ---------- 6. Parallax: orbs + grid backdrop drift slower than the foreground ---------- */
 function layers(){
  app.querySelectorAll(".hero,.s").forEach(sec=>{
   if(sec.dataset.px)return;sec.dataset.px="1";
@@ -734,8 +657,6 @@ function parallax(){
  LAY=LAY.filter(e=>e.isConnected);const vh=innerHeight,out=[];
  LAY.forEach(e=>{const r=e.parentNode.getBoundingClientRect();if(r.bottom<-250||r.top>vh+250)return;out.push([e,-(r.top+r.height/2-vh/2)*e.dataset.k])});
  out.forEach(o=>{o[0].style.transform="translate3d(0,"+o[1].toFixed(1)+"px,0)"})}
-
-/* ---------- 4. Pixel / grid-tile uncover (Domains, Tasks, Stipend) ---------- */
 const WANT=["Hail Domains","Your Tasks","Stipend"];
 const RV=typeof IntersectionObserver!="undefined"?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){RV.unobserve(e.target);revealGo(e.target)}}),{threshold:.1,rootMargin:"0px 0px -8% 0px"}):null;
 function revealPrep(sec){
@@ -748,8 +669,6 @@ function revealPrep(sec){
  let h="";for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)h+='<b style="--d:'+Math.round((r*.9+c*.55+Math.random()*3)*45)+'ms"></b>';
  ov.innerHTML=h;sec.appendChild(ov);RV.observe(sec)}
 function revealGo(sec){const ov=sec.querySelector(":scope>.rv");if(!ov)return;ov.classList.add("go");setTimeout(()=>ov.remove(),2200)}
-
-/* ---------- 5. Tilt + pointer spotlight (fine pointers only) ---------- */
 if(FINE&&!RM){
  let cur=null,raf=0,pe=null;
  const reset=c=>{c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")};
@@ -762,15 +681,11 @@ if(FINE&&!RM){
   if(!ok)return;cur=c;pe=e;if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
  document.documentElement.addEventListener("mouseleave",()=>{if(cur){reset(cur);cur=null}});
 }
-
-/* ---------- 3D "H" cursor tilt ---------- */
 if(FINE&&!RM){let f=0,e0=null;
  document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;e0=e;if(f)return;
   f=requestAnimationFrame(()=>{f=0;const h=app.querySelector(".h3d");if(!h||!e0)return;const r=h.getBoundingClientRect(),
    nx=Math.max(-1,Math.min(1,(e0.clientX-(r.left+r.width/2))/(innerWidth/2))),ny=Math.max(-1,Math.min(1,(e0.clientY-(r.top+r.height/2))/(innerHeight/2)));
    h.style.setProperty("--hy",(18+nx*26).toFixed(1)+"deg");h.style.setProperty("--hx",(-12-ny*18).toFixed(1)+"deg")})},{passive:true})}
-
-/* ---------- wiring ---------- */
 function scan(){layers();app.querySelectorAll(".s").forEach(revealPrep)}
 new MutationObserver(scan).observe(app,{childList:true,subtree:true});
 scan();
@@ -782,43 +697,25 @@ if(!RM){
 })();
 </script>
 <script>
-/* ===== Stats count-up, tilt, and Domains heading word-reveal (new, self-contained) ===== */
 (function(){
-const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const app=document.getElementById("app"),HAS=typeof IntersectionObserver!="undefined";
-const fmt=(el,v)=>{el.textContent=(el.dataset.pre||"")+(+el.dataset.to>=1000?Math.round(v).toLocaleString("en-IN"):Math.round(v))};
-const tok=new WeakMap();
-function run(band){band.querySelectorAll(".num").forEach((el,i)=>{const t={},to=+el.dataset.to,dur=1400,delay=i*150+250;let st=null;tok.set(el,t);fmt(el,0);
- const step=ts=>{if(tok.get(el)!==t)return;if(st===null)st=ts+delay;const p=Math.min(1,Math.max(0,(ts-st)/dur));fmt(el,to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
-function reset(band){band.querySelectorAll(".num").forEach(el=>{tok.set(el,{});fmt(el,0)})}
-const sio=HAS?new IntersectionObserver(es=>es.forEach(e=>{const b=e.target;if(e.isIntersecting){b.classList.remove("pre");b.classList.add("in");run(b)}else{b.classList.remove("in");b.classList.add("pre");reset(b)}}),{threshold:.35}):null;
 const hio=HAS?new IntersectionObserver(es=>es.forEach(e=>{const h=e.target;if(e.isIntersecting){h.classList.remove("kpre");h.classList.add("kgo")}else{h.classList.remove("kgo");h.classList.add("kpre")}}),{threshold:.6}):null;
 function wrapWords(h){let i=0;const wrap=t=>t.split(/(\s+)/).map(w=>(!w||/^\s+$/.test(w))?w:'<i class="kw"><i class="kwi" style="--w:'+(i++)+'">'+w+'</i></i>').join("");
  [...h.childNodes].forEach(n=>{if(n.nodeType===3){const t=document.createElement("template");t.innerHTML=wrap(n.textContent);n.replaceWith(t.content)}else if(n.nodeType===1){n.innerHTML=wrap(n.textContent)}})}
 function scan(){
  if(RM||!HAS)return;
- app.querySelectorAll(".band.stats").forEach(b=>{if(b.dataset.sm)return;b.dataset.sm="1";b.classList.add("pre");reset(b);sio.observe(b)});
  const h=app.querySelector("#domains .hd h2");if(h&&!h.dataset.kw){h.dataset.kw="1";wrapWords(h);h.classList.add("kpre");hio.observe(h)}
 }
 new MutationObserver(scan).observe(app,{childList:true,subtree:true});scan();
-/* tactile 3D tilt on stat cards (mouse only) */
-if(FINE&&!RM){let cur=null,raf=0,pe=null;
- const rs=c=>{c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")};
- document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const c=e.target.closest?e.target.closest(".stats .scard"):null;
-  if(cur&&cur!==c){rs(cur);cur=null}if(!c)return;cur=c;pe=e;
-  if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!cur)return;const r=cur.getBoundingClientRect(),x=(pe.clientX-r.left)/r.width,y=(pe.clientY-r.top)/r.height;
-   cur.style.setProperty("--rx",((.5-y)*14).toFixed(1)+"deg");cur.style.setProperty("--ry",((x-.5)*14).toFixed(1)+"deg");cur.style.setProperty("--mx",(x*100).toFixed(0)+"%");cur.style.setProperty("--my",(y*100).toFixed(0)+"%")})},{passive:true});
- document.documentElement.addEventListener("mouseleave",()=>{if(cur){rs(cur);cur=null}})}
 })();
 </script>
 <script>
-/* Checkout consent gate: wraps the existing buy() without changing it. */
 function payGate(){const c=document.getElementById("ckc"),m=document.getElementById("ckm");
  if(!c||!c.checked){if(m)m.textContent="Please tick the box to confirm you have read the Terms, Stipend Rules and No-Refund Policy.";if(c)c.focus();return}
  if(m)m.textContent="";buy([...document.querySelectorAll(".ck2:checked")].map(x=>x.value))}
 </script>
 <script>
-/* Enrol buttons go through #checkout (with the track pre-ticked) so the agreement checkbox is always shown. */
 let PRESEL=null;
 function enrolGo(slug){if(!TR.some(t=>t.id===slug))return;PRESEL=slug;if(location.hash==="#checkout")route();else location.hash="checkout"}
 (function(){const co=V.checkout;V.checkout=()=>{const h=co();setTimeout(()=>{const p=PRESEL;PRESEL=null;
