@@ -39,7 +39,8 @@ nav a.on{border-bottom-color:var(--sky)}nav a.reg{background:#fff;color:#0b2a6b;
 h2 span{color:var(--blue)}.dk h2{color:#fff}.dk h2 span{color:var(--sky)}
 .g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.g2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:26px;position:relative}
-.card.pb{position:relative;display:flex;flex-direction:column;height:100%;padding-bottom:96px}.card.pb .tc-meta{margin-top:auto;color:var(--head);font-weight:700}.card.pb .vt{align-self:flex-start;margin-top:12px}.art{position:absolute;right:16px;bottom:14px;width:64px;height:64px;border-radius:20px;background:linear-gradient(145deg,#5aa9ef,#2f6fdc 60%,#0b2a6b);box-shadow:0 10px 18px rgba(11,42,107,.3),inset 0 2px 0 rgba(255,255,255,.4);display:grid;place-items:center;font-size:1.9rem}
+.card.pb{padding-bottom:96px}.pl{display:inline-block;background:var(--tint);color:var(--blue);border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:700;margin-bottom:12px}
+.art{position:absolute;right:16px;bottom:14px;width:64px;height:64px;border-radius:20px;background:linear-gradient(145deg,#5aa9ef,#2f6fdc 60%,#0b2a6b);box-shadow:0 10px 18px rgba(11,42,107,.3),inset 0 2px 0 rgba(255,255,255,.4);display:grid;place-items:center;font-size:1.9rem}
 .ic{width:46px;height:46px;border-radius:14px;background:var(--tint);display:grid;place-items:center;font-size:1.4rem;margin-bottom:10px}
 .vt{position:absolute;left:26px;bottom:22px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:6px 8px 6px 16px;font-weight:700;color:var(--head);text-decoration:none;font-size:.92rem}
 .vt i{font-style:normal;background:var(--nb);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
@@ -193,6 +194,7 @@ html.ld-lock{overflow:hidden}
 .tk{display:flex;flex-direction:column;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .2s,box-shadow .2s}.tk:hover{border-color:var(--blue)}
 .tkb{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 4px 4px;color:var(--head);font-weight:700;font-size:.95rem}
 .card.up .thumb{margin-bottom:14px}
+#dmg>.card:not(.up){display:flex;flex-direction:column}#dmg>.card:not(.up)>.pl{align-self:flex-start}#dmg>.card:not(.up)>h3{margin-bottom:16px}#dmg>.card:not(.up)>p{margin:0 0 16px}#dmg .tg2{margin-top:auto}#dmg .tkb{flex:1;flex-direction:column;align-items:flex-start;justify-content:flex-start}#dmg .tkb .vt.in{align-self:flex-end;margin:auto 0 0}
 </style>
 <style id="statscta">
 .b.n.cta{position:relative;overflow:hidden;background-image:linear-gradient(110deg,#0b2a6b,#1d4ea8 30%,#2f6fdc 60%,#3f86ee 85%,#2f6fdc);background-size:250% 100%;animation:ctaFlow 6s ease-in-out infinite alternate;box-shadow:0 0 0 1px rgba(69,198,245,.35),0 8px 20px -4px rgba(47,111,220,.55),0 0 18px rgba(69,198,245,.3)}
@@ -287,15 +289,8 @@ const TR=[{id:"soc",dom:"Cybersecurity",n:"SOC Analyst",i:"🛡️",d:"Monitor, 
 {id:"seo",dom:"Digital Marketing",n:"SEO and Search Marketing",i:"🔎",d:"Help websites get found through research, content and technical fixes.",l:["Keyword and competitor research","On-page and technical SEO","Content and link building basics","Tracking results with analytics"]}];
 const TK=[["Guided exercise","Easy","10%"],["Guided practice","Easy–Medium","10%"],["Applied task","Medium","15%"],["Independent task","Medium–Hard","15%"],["Advanced task","Hard","20%"],["Final project","Extreme","30%"]];
 const H=(e,a,b,s,c)=>`<div class="hd ${c||""}"><div class="eb">${e}</div><h2>${a} <span>${b}</span></h2><p class="sub">${s}</p></div>`;
-const tc = t => `
-  <div class="card pb">
-    <span class="pl">${t.dom}</span>
-    <h3>${t.n}</h3>
-    <p>${t.d}</p>
-    <p class="tc-meta">3 months · 6 tasks · ${R}599</p>
-    <a class="vt" href="#track-${t.id}">View Track <i>→</i></a>
-    <div class="art">${t.i}</div>
-  </div>`;let F="All",DF="All",MYV=false,AUTO=null,OWNED=new Set();
+const tc=t=>`<div class="card pb"><span class="pl">${t.dom}</span><h3>${t.n}</h3><p>${t.d}</p><p style="color:var(--head);font-weight:700">3 months · 6 tasks · ${R}599</p><a class="vt" href="#track-${t.id}">View Track <i>→</i></a><div class="art">${t.i}</div></div>`;
+let F="All",DF="All",MYV=false,AUTO=null,OWNED=new Set();
 const H3D=()=>{let l="";for(let i=11;i>=0;i--)l+=`<div class="hl${i?"":" f"}" style="--i:${i}"><b class="b1"></b><b class="b2"></b><b class="b3"></b></div>`;return `<div class="scr"><div class="hfl"><div class="h3d" role="img" aria-label="Hail Technology H logo">${l}<i class="dot3d"></i></div></div></div>`};
 const S={
 hero:()=>`<div class="hero"><div class="w"><div><h1>Learn. Build. <span>Demonstrate.</span></h1><p>Practical, project-based 3-month internships with real tasks and certificates. Learn from recorded lessons, build real work and show what you can do.</p><div class="ac"><a class="b o" href="#domains">Explore Domains →</a></div></div>
@@ -867,7 +862,7 @@ function tdx(t){
   <div class="tcta">${cta("o")}<span class="wvs" data-wv="${id}" data-c="b w"></span><a class="b l" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#stipend">View stipend rules</a></div>
   <p class="tnote">All sales are final (<a href="#refund">Refund Policy</a>) · Certificates included · <a href="#checkout">Buying two tracks? Choose both at checkout</a></p>
  </div>
- <div class="pv"><span class="fb fb1">🎯 Real Project Experience</span>${thumb(IMG[id],t.n,t.i)}<span class="fb fb2">✅ Scored by Hail</span><div class="chips"><span>3 months</span><span>6 tasks</span><span>Up to 4 certificates</span></div></div>
+ <div class="pv"><span class="fb fb1">🎯 Real Project Experience</span>${thumb("images/track-preview.png",t.n+" track preview",t.i)}<span class="fb fb2">✅ Scored by Hail</span><div class="chips"><span>3 months</span><span>6 tasks</span><span>Up to 4 certificates</span></div></div>
  </div></div>
  <div class="tvs"><div class="w"><span>🎥 Recorded Lessons</span><span>🧩 100% Project Based</span><span>✅ Scored by Hail</span><span>🎓 Certificates Included</span></div></div>`;
  const opps=`<section class="tsec"><div class="w"><h2 class="ct">Complete the Projects &amp; Unlock <span>Amazing Opportunities</span></h2><div class="ops">${[["🎥","Learn at Your Pace","Recorded lessons"],["🧩","Build Real Projects","Six tasks that get harder"],["📝","Scored by Hail","Weighted score across all tasks"],["🎓","Earn Certificates","Training, Internship, Experience, LOR"],["🏆","Top-3 Rewards","Up to "+R+"2,000 per track"]].map(x=>`<div class="op"><div class="ic">${x[0]}</div><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div></div></section>`;
