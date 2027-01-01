@@ -39,8 +39,7 @@ nav a.on{border-bottom-color:var(--sky)}nav a.reg{background:#fff;color:#0b2a6b;
 h2 span{color:var(--blue)}.dk h2{color:#fff}.dk h2 span{color:var(--sky)}
 .g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.g2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:26px;position:relative}
-.card.pb{padding-bottom:96px}.pl{display:inline-block;background:var(--tint);color:var(--blue);border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:700;margin-bottom:12px}
-.art{position:absolute;right:16px;bottom:14px;width:64px;height:64px;border-radius:20px;background:linear-gradient(145deg,#5aa9ef,#2f6fdc 60%,#0b2a6b);box-shadow:0 10px 18px rgba(11,42,107,.3),inset 0 2px 0 rgba(255,255,255,.4);display:grid;place-items:center;font-size:1.9rem}
+.card.pb{position:relative;display:flex;flex-direction:column;height:100%;padding-bottom:96px}.card.pb .tc-meta{margin-top:auto;color:var(--head);font-weight:700}.card.pb .vt{align-self:flex-start;margin-top:12px}.art{position:absolute;right:16px;bottom:14px;width:64px;height:64px;border-radius:20px;background:linear-gradient(145deg,#5aa9ef,#2f6fdc 60%,#0b2a6b);box-shadow:0 10px 18px rgba(11,42,107,.3),inset 0 2px 0 rgba(255,255,255,.4);display:grid;place-items:center;font-size:1.9rem}
 .ic{width:46px;height:46px;border-radius:14px;background:var(--tint);display:grid;place-items:center;font-size:1.4rem;margin-bottom:10px}
 .vt{position:absolute;left:26px;bottom:22px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:6px 8px 6px 16px;font-weight:700;color:var(--head);text-decoration:none;font-size:.92rem}
 .vt i{font-style:normal;background:var(--nb);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
@@ -215,6 +214,57 @@ html.ld-lock{overflow:hidden}
 <style id="stipcss">
 .consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0 6px;color:var(--head);font-size:.95rem;font-weight:600;line-height:1.5}.consent input{margin-top:4px;flex:none}
 </style>
+<style id="tdcss">
+/* ===== Track detail page ===== */
+.th{background:radial-gradient(900px 420px at 88% 0%,rgba(47,111,220,.4),transparent 62%),linear-gradient(160deg,#050f2e,#0a2a74 58%,#0b2a6b);color:#cfe0ff;padding:40px 0 56px;position:relative;overflow:hidden}
+.th::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 30% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 30% 30%,#000 10%,transparent 70%);pointer-events:none}
+.th>.w{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;position:relative}
+.crumb2{display:flex;flex-wrap:wrap;gap:8px;font-size:.85rem;color:#9fb6e6;margin-bottom:18px}.crumb2 a{color:#9fb6e6;text-decoration:none}.crumb2 a:hover{color:#fff}.crumb2 b{color:#45c6f5;font-weight:600}.crumb2 i{font-style:normal;opacity:.6}
+.tbadge{display:inline-flex;gap:8px;align-items:center;background:rgba(69,198,245,.12);border:1px solid rgba(69,198,245,.4);color:#bfeeff;border-radius:99px;padding:5px 14px;font-size:.82rem;font-weight:700;margin-bottom:16px}
+.th h1{color:#fff;font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.035em;line-height:1.05;margin-bottom:.35em}
+.th h1 em{font-style:normal;background:linear-gradient(90deg,#45c6f5,#7fe0ff,#5aa9ef);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-right:.08em}
+.th .sum{max-width:560px;font-size:1.05rem;line-height:1.65;margin:0}
+.tpills{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.tpills span{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);border-radius:10px;padding:8px 14px;font-size:.85rem;font-weight:700;color:#e6f0ff}
+.ttools small{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;font-weight:800;color:#8fb0e8;margin-bottom:8px}.ttools span{display:inline-block;background:#fff;color:#0b2a6b;border-radius:8px;padding:5px 12px;font-size:.82rem;font-weight:700;margin:0 8px 8px 0}
+.tcta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}.tnote{font-size:.8rem;color:#9fb6e6;margin:12px 0 0}.tnote a{color:#bfeeff}
+.pv{position:relative;border-radius:22px;padding:14px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 60px rgba(47,111,220,.3)}
+.pv .thumb{border-radius:14px}
+.pv .fb{position:absolute;display:flex;gap:8px;align-items:center;background:#0b2a6b;border:1px solid rgba(69,198,245,.5);color:#fff;border-radius:12px;padding:8px 12px;font-size:.78rem;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.4);z-index:2}
+.pv .fb1{top:-14px;left:18px}.pv .fb2{bottom:64px;right:-8px}
+.pv .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pv .chips span{flex:1;min-width:90px;text-align:center;background:rgba(255,255,255,.08);border-radius:10px;padding:8px;font-size:.78rem;font-weight:700;color:#dbe8ff}
+.tvs{background:#071b4a;border-top:1px solid rgba(255,255,255,.08);color:#cfe0ff}.tvs .w{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 38px;padding:14px 24px;font-size:.88rem;font-weight:600}
+.tsec{padding:56px 0}.tsec h2.ct{text-align:center;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.03em;margin-bottom:28px}.tsec h2.ct span{color:var(--blue)}
+.ops{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.op{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;box-shadow:var(--sh)}.op .ic{margin:0 auto 10px}.op b{display:block;color:var(--head);font-size:.95rem}.op small{color:var(--mute)}
+.jr{display:grid;gap:12px;grid-template-columns:repeat(6,1fr)}
+.jstep{position:relative;text-align:center;padding:0 6px}.jstep .ic{margin:0 auto 10px;width:52px;height:52px;border-radius:50%;font-size:1.4rem}
+.jstep:not(:last-child)::after{content:"›";position:absolute;right:-12px;top:12px;color:var(--blue);font-size:1.6rem;font-weight:800;opacity:.7}
+.jstep b{display:block;color:var(--head);font-size:.92rem;margin-bottom:4px}.jstep small{display:block;color:var(--mute);font-size:.8rem;line-height:1.45}
+.tcols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;padding:12px 0 40px}
+.tbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px;box-shadow:var(--sh)}
+.tbox h2{font-size:1.3rem;letter-spacing:-.02em;border-left:4px solid var(--blue);padding-left:12px;margin-bottom:14px}
+.tbox.amber h2{border-left-color:#f7941d}
+.tbox p{margin:0 0 12px}
+.mod{margin:10px 0;padding:0;overflow:hidden}.mod summary{display:flex;justify-content:space-between;gap:10px;padding:14px 18px}.mod summary span{color:var(--mute);font-size:.82rem;font-weight:600}.mod ul{margin:0;padding:0 18px 14px;list-style:none}
+.ckl{list-style:none;margin:0;padding:0}.ckl li{position:relative;padding:7px 0 7px 28px}.ckl li::before{content:"✓";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:50%;background:var(--tint);color:var(--blue);font-size:.7rem;font-weight:800;display:grid;place-items:center}
+.pc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:22px;box-shadow:0 18px 40px -12px rgba(11,42,107,.25)}
+.pc .pr{font-size:2.3rem;font-weight:800;color:var(--head);letter-spacing:-.04em;line-height:1}.pc .fine{font-size:.78rem;text-align:center;margin:10px 0 14px}
+.pc .trio{display:flex;gap:8px;margin:16px 0}.pc .trio span{flex:1;text-align:center;font-size:.72rem;font-weight:700;color:var(--head);background:var(--tint);border-radius:10px;padding:8px 4px;line-height:1.3}
+.pc .nh{border-top:1px solid var(--line);padding-top:12px}.pc .nh b{color:var(--head);font-size:.9rem}.pc .nh small{display:block;color:var(--mute);font-size:.78rem;line-height:1.5;margin-top:4px}
+.certbox{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:linear-gradient(135deg,#050f2e,#0a2a74 70%,#1448a8);border-radius:16px;padding:26px;color:#cfe0ff;margin-bottom:20px}
+.certbox h2{color:#fff;font-size:1.5rem;letter-spacing:-.03em;margin-bottom:8px}.certbox h2 em{font-style:normal;color:#45c6f5}
+.certbox .chp{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.certbox .chp span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 12px;font-size:.78rem;font-weight:700;color:#fff}
+.certbox small{display:block;margin-top:12px;color:#9fb6e6;font-size:.78rem}
+.tiers{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0 14px}
+.tier{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px;text-align:center}.tier.best{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,220,.12)}.tier b{display:block;font-size:1.5rem;color:var(--head);letter-spacing:-.03em}.tier small{color:var(--mute)}
+.prf{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.prc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;box-shadow:var(--sh)}.prc .av{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(145deg,#5aa9ef,#0b2a6b);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.3rem}.prc h3{margin:0}.prc small{color:var(--mute)}
+.prempty{max-width:640px;margin:0 auto;text-align:center;background:radial-gradient(circle at 50% -10%,rgba(69,198,245,.2),transparent 60%),var(--card);border:1px dashed var(--line);border-radius:16px;padding:34px 24px}
+.mtr{background:#07142f;padding:40px 0}.mtr .w{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));text-align:center}.mtr .ic{margin:0 auto 8px;background:rgba(255,255,255,.08)}.mtr b{display:block;color:#fff;font-size:1.7rem;letter-spacing:-.03em}.mtr small{color:#9fb6e6}
+.rb{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:40px 0;box-shadow:var(--sh);font-size:.9rem}
+@media(max-width:980px){.th>.w,.tcols{grid-template-columns:1fr}.pc{position:static}.jr{grid-template-columns:repeat(3,1fr);row-gap:22px}.jstep:nth-child(3n)::after{display:none}.certbox,.rb{grid-template-columns:1fr}.pv .fb2{right:8px}}
+@media(max-width:560px){.jr{grid-template-columns:repeat(2,1fr)}.jstep:nth-child(3n)::after{display:block}.jstep:nth-child(2n)::after{display:none}.tbox{padding:20px}.th{padding-top:28px}}
+</style>
 </head>
 <body>
 <div id="ldr" role="status" aria-label="Loading Hail Technology"><div class="ld-in"><svg class="ld-mark" viewBox="0 0 766 764" aria-hidden="true"><defs><linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ea8"/><stop offset="1" stop-color="#0b2a6b"/></linearGradient></defs><rect width="766" height="764" rx="190" fill="url(#ldg)"/><rect x="201" y="152" width="77" height="459" rx="38.5" fill="#fff"/><rect x="278" y="343" width="211" height="77" fill="#fff"/><rect x="489" y="295" width="77" height="316" rx="38.5" fill="#fff"/><circle class="dot" cx="527" cy="202" r="58" fill="#45c6f5"/></svg><div class="ld-t"><span><b>LEARN.</b></span><span><b>BUILD.</b></span><span><b>DEMONSTRATE.</b></span></div><div class="ld-bar"><i></i></div></div></div>
@@ -237,8 +287,15 @@ const TR=[{id:"soc",dom:"Cybersecurity",n:"SOC Analyst",i:"🛡️",d:"Monitor, 
 {id:"seo",dom:"Digital Marketing",n:"SEO and Search Marketing",i:"🔎",d:"Help websites get found through research, content and technical fixes.",l:["Keyword and competitor research","On-page and technical SEO","Content and link building basics","Tracking results with analytics"]}];
 const TK=[["Guided exercise","Easy","10%"],["Guided practice","Easy–Medium","10%"],["Applied task","Medium","15%"],["Independent task","Medium–Hard","15%"],["Advanced task","Hard","20%"],["Final project","Extreme","30%"]];
 const H=(e,a,b,s,c)=>`<div class="hd ${c||""}"><div class="eb">${e}</div><h2>${a} <span>${b}</span></h2><p class="sub">${s}</p></div>`;
-const tc=t=>`<div class="card pb"><span class="pl">${t.dom}</span><h3>${t.n}</h3><p>${t.d}</p><p style="color:var(--head);font-weight:700">3 months · 6 tasks · ${R}599</p><a class="vt" href="#track-${t.id}">View Track <i>→</i></a><div class="art">${t.i}</div></div>`;
-let F="All",DF="All",MYV=false,AUTO=null,OWNED=new Set();
+const tc = t => `
+  <div class="card pb">
+    <span class="pl">${t.dom}</span>
+    <h3>${t.n}</h3>
+    <p>${t.d}</p>
+    <p class="tc-meta">3 months · 6 tasks · ${R}599</p>
+    <a class="vt" href="#track-${t.id}">View Track <i>→</i></a>
+    <div class="art">${t.i}</div>
+  </div>`;let F="All",DF="All",MYV=false,AUTO=null,OWNED=new Set();
 const H3D=()=>{let l="";for(let i=11;i>=0;i--)l+=`<div class="hl${i?"":" f"}" style="--i:${i}"><b class="b1"></b><b class="b2"></b><b class="b3"></b></div>`;return `<div class="scr"><div class="hfl"><div class="h3d" role="img" aria-label="Hail Technology H logo">${l}<i class="dot3d"></i></div></div></div>`};
 const S={
 hero:()=>`<div class="hero"><div class="w"><div><h1>Learn. Build. <span>Demonstrate.</span></h1><p>Practical, project-based 3-month internships with real tasks and certificates. Learn from recorded lessons, build real work and show what you can do.</p><div class="ac"><a class="b o" href="#domains">Explore Domains →</a></div></div>
@@ -281,7 +338,7 @@ faq:()=>pg("FAQ","Quick answers about tracks, tasks and pricing.")+`<section cla
 };
 const td=t=>`<div class="hero" style="padding:44px 0 80px"><div class="w" style="display:block"><p><a style="color:#fff" href="#domains">← All domains</a></p><span class="pl">${t.dom}</span><h1 style="font-size:clamp(2rem,6vw,3rem)">${t.i} ${t.n}</h1><p>${t.d}</p><p><b style="color:#fff">${R}599 · 3 months · 6 tasks</b></p><button class="b o" onclick="enrolGo('${t.id}')">Enrol – ${R}599</button> <span class="wvs" data-wv="${t.id}" data-c="b w"></span><p style="margin-top:10px"><a style="color:#fff" href="#checkout">Buying two tracks? Choose both at checkout</a></p></div></div><section class="s"><div class="w"><div class="g2"><div class="card"><h3>What you will learn</h3><ul class="ck">${t.l.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="card"><h3>Included</h3><ul class="ck"><li>Recorded video lessons</li><li>Six practical tasks</li><li>One PDF submission via Google Drive</li><li>Evaluation and certificates</li></ul></div></div><div class="ban">Take a second ${t.dom} track and pay ${R}999 for both. The second track starts after the first track's 3 months end.</div></div></section>`;
 function route(){const h=(location.hash||"#home").slice(1);let v;
-if(h.startsWith("track-")){const t=TR.find(x=>x.id==h.slice(6));v=t?td(t):V.home()}else v=(V[h]||V.nf||V.home)();
+if(h.startsWith("track-")){const t=TR.find(x=>x.id==h.slice(6));v=t?(typeof tdx==="function"?tdx(t):td(t)):V.home()}else v=(V[h]||V.nf||V.home)();
 $("#app").innerHTML=v;const a=h.startsWith("track-")?"domains":h;document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.getAttribute("href")=="#"+a));
 $("#nav").classList.remove("open");$("#mb").setAttribute("aria-expanded","false");h=="domains"&&$("#domains")?$("#domains").scrollIntoView():scrollTo(0,0)}
 $("#ft").innerHTML=`<div class="w"><div class="g"><div><a class="logo" href="#home" style="margin-bottom:8px">${MK()}Hail Technology</a>Learn. Build. Demonstrate.</div><div><b>Tracks</b>${TR.map(t=>`<a href="#track-${t.id}">${t.n}</a>`).join("")}</div><div><b>Company</b><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#terms">Terms</a><a href="#privacy">Privacy Policy</a><a href="#refund">Refund Policy</a></div><div><b>Contact</b><br><a href="mailto:hailtechnology.support@gmail.com" style="display:inline;overflow-wrap:anywhere">hailtechnology.support@gmail.com</a><br>+91 9292460798</div></div><p style="margin-top:24px;opacity:.85">© 2026 Hail Technology.</p></div>`;
@@ -484,12 +541,14 @@ function life(uid,tid,subAt){const real=AD.enr&&AD.enr.get(uid+"|"+tid),at=real|
 async function tStu(){
  const[r,sb2,em]=await Promise.all([sb.rpc("admin_students"),sb.rpc("admin_submissions"),enrolMap()]);
  if(r.error)throw r.error;AD.stu=r.data;AD.enr=em;AD.sub=sb2.error?[]:sb2.data;
-$("#ap").innerHTML=`<input id="sq" placeholder="Search name or email" oninput="rStu()"><p style="margin:10px 0 0;font-size:.85rem">Dates are shown in India time (IST). Due date = enrolment + ${DUE_DAYS} days.</p><div class="tb" style="margin-top:10px"><table style="min-width:980px"><thead><tr><th>Student</th><th>College</th><th>Track</th><th style="white-space:nowrap">Batch</th><th style="white-space:nowrap">Enrolled</th><th style="white-space:nowrap">Due</th><th style="white-space:nowrap">Submitted</th></tr></thead><tbody id="sb2"></tbody></table></div><p id="sn"></p>`;rStu()}function rStu(){const q=($("#sq").value||"").toLowerCase(),L=AD.stu.filter(s=>((s.full_name||"")+" "+s.email).toLowerCase().includes(q));
+ $("#ap").innerHTML=`<input id="sq" placeholder="Search name or email" oninput="rStu()"><p style="margin:10px 0 0;font-size:.85rem">Dates are shown in India time (IST). Due date = enrolment + ${DUE_DAYS} days.</p><div class="tb" style="margin-top:10px"><table style="min-width:900px"><thead><tr><th>Student</th><th>College</th><th>Track</th><th>Batch</th><th>Enrolled</th><th>Due</th><th>Submitted</th></tr></thead><tbody id="sb2"></tbody></table></div><p id="sn"></p>`;rStu()}
+function rStu(){const q=($("#sq").value||"").toLowerCase(),L=AD.stu.filter(s=>((s.full_name||"")+" "+s.email).toLowerCase().includes(q));
  $("#sb2").innerHTML=L.map(s=>{
   const E=(s.enrollments||[]).map(e=>{const t=AD.tracks.find(x=>x.title===e.track),sub=t&&AD.sub.find(x=>x.user_id===s.user_id&&x.track_id===t.id),l=life(s.user_id,t?t.id:"",sub?sub.submitted_at:null);return{e,l}});
   const who=`<td rowspan="${E.length||1}"><b style="color:var(--head)">${esc(s.full_name||"—")}</b><br>${esc(s.email)}</td><td rowspan="${E.length||1}">${esc(s.college||"—")}</td>`;
   if(!E.length)return `<tr>${who}<td colspan="5">No enrollments</td></tr>`;
-return E.map((x,i)=>`<tr>${i?"":who}<td>${esc(x.e.track)} <span class="pill ${x.e.status=="active"?"dn":""}">${esc(x.e.status)}</span></td><td style="white-space:nowrap">${esc(x.l.batch||"—")}</td><td style="white-space:nowrap">${esc(fD(x.l.enrolled,true))}${x.l.fallback?`<br><small>from submission date</small>`:""}</td><td style="white-space:nowrap">${esc(fD(x.l.due))}</td><td style="white-space:nowrap">${x.l.submitted?esc(fD(x.l.submitted,true)):"Not submitted"}</td></tr>`).join("")}).join(""); $("#sn").textContent=L.length+" of "+AD.stu.length+" students"}
+  return E.map((x,i)=>`<tr>${i?"":who}<td>${esc(x.e.track)} <span class="pill ${x.e.status=="active"?"dn":""}">${esc(x.e.status)}</span></td><td>${esc(x.l.batch||"—")}</td><td>${esc(fD(x.l.enrolled,true))}${x.l.fallback?`<br><small>from submission date</small>`:""}</td><td>${esc(fD(x.l.due))}</td><td>${x.l.submitted?esc(fD(x.l.submitted,true)):"Not submitted"}</td></tr>`).join("")}).join("");
+ $("#sn").textContent=L.length+" of "+AD.stu.length+" students"}
 async function tSub(){
  const[r,em]=await Promise.all([sb.rpc("admin_submissions"),enrolMap()]);
  if(r.error)throw r.error;AD.sub=r.data;AD.enr=em;
@@ -747,6 +806,96 @@ let PRESEL=null;
 function enrolGo(slug){if(!TR.some(t=>t.id===slug))return;PRESEL=slug;if(location.hash==="#checkout")route();else location.hash="checkout"}
 (function(){const co=V.checkout;V.checkout=()=>{const h=co();setTimeout(()=>{const p=PRESEL;PRESEL=null;
  if(p&&TR.some(t=>t.id===p)){const b=document.querySelector('.ck2[value="'+p+'"]');if(b)b.checked=true}ckEst()},0);return h}})();
+</script>
+<script>
+/* ===== Track detail page (new layout). Draft track content below is for the site owner to review and edit. ===== */
+const TD={
+soc:{h:["Learn To Investigate Alerts Like a ","SOC Analyst"],
+ sum:"Work through real-style security alerts, read logs, map activity to MITRE ATT&CK and write clear incident reports. Six practical tasks take you from guided exercises to a full final investigation.",
+ tools:["SIEM Basics","Wireshark","MITRE ATT&CK","Log Analysis","Alert Triage","Incident Reports"],
+ ov:["In this track you will learn how a Security Operations Centre works and how analysts turn a noisy stream of alerts into clear decisions. You will read logs and network traffic, separate false alarms from real threats, and document what you find.","By the end you will have six completed tasks, including a final incident investigation, that show how you think and work like a SOC analyst."],
+ mods:[["Security Operations Foundations",["What a SOC does and how analyst roles work","Threats, attacks and the cyber kill chain","The security tools you will meet on the job"]],
+  ["Logs, Alerts and Triage",["Reading system and network logs","Telling false positives from real threats","Prioritising and documenting alerts"]],
+  ["Network and Threat Analysis",["Packet analysis with Wireshark","Mapping behaviour to MITRE ATT&CK","Using threat intelligence in an investigation"]],
+  ["Incident Response and Reporting",["Containment and response steps","Writing a clear incident report","Final project: investigate a full incident"]]],
+ obj:["Explain how a Security Operations Centre works","Read and analyse system and network logs","Triage alerts and tell false positives from real incidents","Analyse network traffic with Wireshark","Map attacker behaviour to MITRE ATT&CK","Follow the steps of incident response","Write a clear, structured incident report","Present your findings like a junior analyst"],
+ feat:["Hands-on alert triage and incident-report tasks"]},
+vapt:{h:["Learn To Find and Report Vulnerabilities Like a ","Pentester"],
+ sum:"Learn a structured, ethical approach to vulnerability assessment and penetration testing: scan, analyse, test and write a professional report. Six practical tasks build from guided scans to a complete assessment.",
+ tools:["Nmap","Kali Linux","Burp Suite","OWASP Top 10","Vulnerability Scanning","Pentest Reports"],
+ ov:["You will learn the methodology behind vulnerability assessment and penetration testing, from reconnaissance to reporting. Every technique is taught for use only on systems you own or have written permission to test.","You finish with six completed tasks, including a full assessment report, that show you can find issues and explain them clearly."],
+ mods:[["Pentesting Foundations",["What VAPT is and how the two differ","The phases of a penetration test","Legal and ethical rules you must follow"]],
+  ["Reconnaissance and Scanning",["Information gathering techniques","Port and service scanning with Nmap","Reading and prioritising scan results"]],
+  ["Web Application Testing",["How web applications work and fail","Common OWASP Top 10 weaknesses","Testing with an intercepting proxy"]],
+  ["Exploitation Concepts and Reporting",["Safe exploitation concepts","Documenting evidence and impact","Writing a professional VAPT report"]]],
+ obj:["Explain the VAPT process from start to finish","Follow legal and ethical testing rules","Gather information and scan targets with Nmap","Set up and use a Kali Linux testing environment","Identify common web application weaknesses","Use an intercepting proxy to test web apps","Rate the risk of each finding","Write a clear, professional vulnerability report"],
+ feat:["Hands-on scanning, testing and reporting tasks"]},
+social:{h:["Learn To Plan and Grow a Brand on ","Social Media"],
+ sum:"Plan content, build a posting calendar, engage an audience and measure what works. Six practical tasks take you from guided exercises to a complete social media campaign.",
+ tools:["Content Calendar","Canva","Instagram","LinkedIn","Meta Business Suite","Analytics"],
+ ov:["You will learn how brands use social media to build an audience, from choosing platforms and planning content to engaging followers and reading the numbers. Each task is a real piece of work you can show.","By the end you will have six completed tasks, including a full campaign plan, that show you can plan, create and measure social content."],
+ mods:[["Social Media Foundations",["How each major platform works","Setting goals and choosing your audience","Brand voice and profile setup"]],
+  ["Content Strategy and Creation",["Building a content calendar","Designing posts and short videos","Writing captions that get attention"]],
+  ["Community and Growth",["Engaging and growing an audience","Working with hashtags and trends","Basics of paid promotion"]],
+  ["Analytics and Campaign Reporting",["Reading platform analytics","Measuring what works","Final project: plan and report on a campaign"]]],
+ obj:["Choose the right platforms for a goal","Define an audience and a brand voice","Plan a content calendar","Create posts and simple graphics","Write captions and calls to action","Engage and grow a community","Read platform analytics and learn from them","Report results for a campaign"],
+ feat:["Hands-on content planning and campaign tasks"]},
+seo:{h:["Learn To Get a Website Ranking on ","Search"],
+ sum:"Research keywords, fix on-page and technical issues, plan content and track results. Six practical tasks take you from guided audits to a complete SEO plan for a real website.",
+ tools:["Google Search Console","Google Analytics","Keyword Research","On-Page SEO","Technical SEO","Link Building"],
+ ov:["You will learn how search engines find and rank websites, and how to improve a site step by step: research, on-page fixes, technical health, content and links. Every task is practical and builds towards a full SEO plan.","By the end you will have six completed tasks, including a complete SEO audit and plan, that show you can help a website get found."],
+ mods:[["Search Fundamentals",["How search engines crawl, index and rank","Search intent and the customer journey","Setting SEO goals and metrics"]],
+  ["Keyword and Competitor Research",["Finding and choosing keywords","Analysing competitors","Mapping keywords to pages"]],
+  ["On-Page and Technical SEO",["Titles, headings and content structure","Site speed, mobile and crawl issues","Running a technical audit"]],
+  ["Content, Links and Reporting",["Planning content that ranks","Link building basics","Final project: a full SEO audit and plan"]]],
+ obj:["Explain how search engines rank pages","Research and select keywords","Analyse competitors","Optimise titles, headings and content","Find and fix technical SEO issues","Plan content around search intent","Understand link building basics","Track and report results with analytics tools"],
+ feat:["Hands-on audit, research and reporting tasks"]}
+};
+/* Real learner proof only. Add entries here once learners complete a track, e.g.
+   {n:"Full Name",track:"SOC Analyst",month:"Nov 2027",li:"https://www.linkedin.com/in/...",proof:"https://..."} */
+const PROOF=[];
+const tl=a=>a.map(x=>`<li>${x}</li>`).join("");
+function tdx(t){
+ const d=TD[t.id],id=t.id,dom=t.dom,pr=R+"599";
+ const cta=(cls)=>`<button class="b ${cls}" onclick="enrolGo('${id}')">Enrol – ${pr}</button>`;
+ const hero=`<div class="th"><div class="w"><div>
+  <div class="crumb2" role="navigation" aria-label="Breadcrumb"><a href="#home">Home</a><i>›</i><a href="#domains">Domains</a><i>›</i><span>${dom}</span><i>›</i><b>${t.n}</b></div>
+  <span class="tbadge">${t.i} ${dom} · Project Based</span>
+  <h1>${d.h[0]}<em>${d.h[1]}</em></h1><p class="sum">${d.sum}</p>
+  <div class="tpills"><span>🧩 Project Based</span><span>🎥 Recorded Lessons</span><span>🏆 Up to ${R}2,000 Reward</span></div>
+  <div class="ttools"><small>Topics and tools you will work with</small>${d.tools.map(x=>`<span>${x}</span>`).join("")}</div>
+  <div class="tcta">${cta("o")}<span class="wvs" data-wv="${id}" data-c="b w"></span><a class="b l" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#stipend">View stipend rules</a></div>
+  <p class="tnote">All sales are final (<a href="#refund">Refund Policy</a>) · Certificates included · <a href="#checkout">Buying two tracks? Choose both at checkout</a></p>
+ </div>
+ <div class="pv"><span class="fb fb1">🎯 Real Project Experience</span>${thumb(IMG[id],t.n,t.i)}<span class="fb fb2">✅ Scored by Hail</span><div class="chips"><span>3 months</span><span>6 tasks</span><span>Up to 4 certificates</span></div></div>
+ </div></div>
+ <div class="tvs"><div class="w"><span>🎥 Recorded Lessons</span><span>🧩 100% Project Based</span><span>✅ Scored by Hail</span><span>🎓 Certificates Included</span></div></div>`;
+ const opps=`<section class="tsec"><div class="w"><h2 class="ct">Complete the Projects &amp; Unlock <span>Amazing Opportunities</span></h2><div class="ops">${[["🎥","Learn at Your Pace","Recorded lessons"],["🧩","Build Real Projects","Six tasks that get harder"],["📝","Scored by Hail","Weighted score across all tasks"],["🎓","Earn Certificates","Training, Internship, Experience, LOR"],["🏆","Top-3 Rewards","Up to "+R+"2,000 per track"]].map(x=>`<div class="op"><div class="ic">${x[0]}</div><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div></div></section>`;
+ const journey=`<section class="tsec" style="background:var(--tint)"><div class="w"><h2 class="ct">Your Journey with <span>Hail Technology</span></h2><div class="jr">${[["📋","1. Choose Your Track","Pick a track and enrol at checkout"],["🎥","2. Learn","Lessons unlock after payment is verified"],["🛠️","3. Build","Complete 6 tasks, easy to extreme"],["📄","4. Submit","One PDF via Google Drive at the end of week 12"],["✅","5. Get Scored","Weighted score, plus a short viva for top performers"],["🏆","6. Earn &amp; Grow","Certificates and Top-3 rewards"]].map(x=>`<div class="jstep"><div class="ic">${x[0]}</div><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div></div></section>`;
+ const feats=["Recorded video lessons you can watch at your own pace","Six practical tasks that rise from easy to extreme","One PDF submission through Google Drive at the end of week 12","Scored by Hail with a weighted score (10%, 10%, 15%, 15%, 20%, 30%)","Marks reward your process as well as the result, so a genuine attempt still earns certificates","Training Completion and Internship Completion certificates","Experience Certificate stating verified activity dates and hours worked","Letter of Recommendation, at Hail’s discretion"].concat(d.feat,["Top-3 rewards per track: "+R+"2,000 / "+R+"1,500 / "+R+"1,000 if you meet the eligibility rules","Two tracks in the same domain cost "+R+"999 in total"]);
+ const left=`<div>
+  <div class="tbox"><h2>Project Overview</h2>${d.ov.map(p=>`<p>${p}</p>`).join("")}</div>
+  <div class="tbox"><h2>Project Content</h2>${d.mods.map((m,i)=>`<details class="mod" ${i?"":"open"}><summary>${m[0]}<span>${m[1].length} topics</span></summary><ul class="ckl">${tl(m[1])}</ul></details>`).join("")}</div>
+  <div class="tbox"><h2>Learning Objectives</h2><ul class="ckl">${tl(d.obj)}</ul></div>
+  <div class="tbox amber"><h2>Features &amp; Benefits</h2><ul class="ckl">${tl(feats)}</ul></div>
+  <div class="certbox"><div><h2>Earn Multiple <em>Certificates</em></h2><p style="margin:0">Show your achievements with certificates for the work you complete, including an Experience Certificate with verified dates and hours.</p><div class="chp"><span>Training Certificate</span><span>Internship Certificate</span><span>Experience Certificate</span><span>Letter of Recommendation*</span></div><small>*Letter of Recommendation is at Hail’s discretion. Certificates are for a genuine attempt with a clear report.</small></div>
+   <svg width="130" height="150" viewBox="0 0 130 150" aria-hidden="true"><g transform="rotate(-8 65 75)"><rect x="14" y="14" width="92" height="120" rx="8" fill="#dbe8ff"/></g><g transform="rotate(5 65 75)"><rect x="20" y="10" width="92" height="120" rx="8" fill="#eef4ff"/></g><rect x="26" y="8" width="92" height="120" rx="8" fill="#fff"/><circle cx="72" cy="40" r="11" fill="#45c6f5"/><rect x="42" y="64" width="60" height="6" rx="3" fill="#2f6fdc"/><rect x="42" y="78" width="60" height="5" rx="2.5" fill="#cfe0ff"/><rect x="42" y="90" width="44" height="5" rx="2.5" fill="#cfe0ff"/></svg></div>
+  <div class="tbox"><h2>Stipend Criteria</h2><p>Top-3 rewards are awarded per track, per batch. You must submit all 6 tasks and pass a short viva.</p>
+   <div class="tiers"><div class="tier best"><small>🥇 1st · 6+ tasks correct</small><b>${R}2,000</b></div><div class="tier"><small>🥈 2nd · 5+ tasks correct</small><b>${R}1,500</b></div><div class="tier"><small>🥉 3rd · 4+ tasks correct</small><b>${R}1,000</b></div></div>
+   <p>Each student can win one position per track. If you enrol in two tracks, you compete separately in each track and can receive a stipend in both if you qualify in the Top 3 for each. <a href="#stipend">Read the full Stipend Rules →</a></p></div>
+ </div>`;
+ const side=`<aside class="pc"><div class="pr">${pr}</div><small style="color:var(--mute)">One-time payment · 3-month track</small>
+  <div style="margin:14px 0 0"><button class="b n" style="width:100%;justify-content:center" onclick="enrolGo('${id}')">Enrol – ${pr} →</button></div>
+  <p class="fine">All sales are final · <a href="#refund">Refund Policy</a></p>
+  <ul class="ckl"><li>Recorded video lessons (unlock after payment is verified)</li><li>6 practical tasks, easy to extreme</li><li>One PDF submission via Google Drive</li><li>Scored by Hail</li><li>Up to 4 certificates</li><li>Top-3 rewards up to ${R}2,000 per track</li></ul>
+  <div class="trio"><span>🧩<br>100% Project</span><span>🎓<br>Certificates</span><span>🏆<br>Top-3 Reward</span></div>
+  <div class="nh"><b>No hidden charges</b><small>Take a second ${dom} track and pay ${R}999 for both. The second track starts after the first track's 3 months end.</small></div></aside>`;
+ const proof=`<section class="tsec"><div class="w"><h2 class="ct">Proof of Work From Our <span>Learners</span></h2>${PROOF.length?`<div class="prf">${PROOF.map(p=>{const a=safeLink(p.li),b=safeLink(p.proof);return `<div class="prc"><div class="av">${esc((p.n||"?").trim().charAt(0).toUpperCase())}</div><h3>${esc(p.n)}</h3><small>${esc(p.track)}${p.month?" · "+esc(p.month):""}</small><div style="display:grid;gap:8px;margin-top:14px">${a?`<a class="b n" style="justify-content:center" href="${esc(a)}" target="_blank" rel="noopener noreferrer">View LinkedIn</a>`:""}${b?`<a class="b l" style="justify-content:center" href="${esc(b)}" target="_blank" rel="noopener noreferrer">View project proof</a>`:""}</div></div>`}).join("")}</div>`:`<div class="prempty"><div class="ic" style="margin:0 auto 12px">🚀</div><h3>Our first batch is enrolling</h3><p style="margin:0 0 14px">Completed projects, certificates and learner profiles will appear here once learners finish their first track. We only show real, verified work.</p><a href="#stipend">See how rewards work →</a></div>`}</div></section>`;
+ const metrics=`<div class="mtr"><div class="w">${[["📅","3 Months","Per track"],["🧩","6 Tasks","Easy to extreme"],["🎓","4 Certificates","For a genuine attempt"],["🏆","Up to "+R+"2,000","Top reward per track"]].map(x=>`<div><div class="ic">${x[0]}</div><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div></div>`;
+ const band=`<div class="w"><div class="rb"><div><b style="color:var(--head)">Please read before you enrol</b><br>All sales are final under our <a href="#refund">No-Refund Policy</a>. Stipend: one position per track, see the <a href="#stipend">Stipend Rules</a>.</div><div>${cta("n")}</div><div style="text-align:right"><b style="color:var(--head)">Need help?</b><br>Email ${CO.email}</div></div></div>`;
+ return hero+opps+journey+`<div class="tmain"><div class="w tcols">${left}${side}</div></div>`+proof+metrics+band;
+}
+route();
 </script>
 </body>
 </html>
