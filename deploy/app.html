@@ -225,7 +225,7 @@ html.ld-lock{overflow:hidden}
 .dpk:nth-of-type(1){--c1:#22d3ee;--c2:#2563eb;--gl2:34,211,238}.dpk:nth-of-type(2){--c1:#34d399;--c2:#0f766e;--gl2:52,211,153}.dpk:nth-of-type(3){--c1:#38bdf8;--c2:#4338ca;--gl2:99,102,241}.dpk:nth-of-type(4){--c1:#fbbf24;--c2:#f43f5e;--gl2:251,113,85}.dpk:nth-of-type(5){--c1:#a78bfa;--c2:#3b50e0;--gl2:167,139,250}.dpk:nth-of-type(6){--c1:#fde047;--c2:#d97706;--gl2:251,191,36}
 .dorb.is-open .dpk{filter:none;background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.6),transparent 40%),linear-gradient(150deg,var(--c1),var(--c2));box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -4px 7px rgba(2,12,50,.3),0 0 16px 3px rgba(var(--gl2),.75),0 9px 14px -3px rgba(2,12,50,.5)}
 .dpk svg{stroke-width:2.1;filter:drop-shadow(0 1px 1.5px rgba(2,12,50,.65))}
-#dmg .rv.go b{animation-duration:.22s}#dmg>.card.up .thumb{opacity:.6;filter:saturate(.5)}
+#dmg .rv.go b{animation-duration:.22s}#dmg>.card.up::after{display:none}
 #dmg .up .dfoot{flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}.nbtn{padding:8px 18px;font-size:.9rem}#dmg .dfoot input{flex:1;min-width:0;padding:8px 12px}#dmg .dfoot small{flex-basis:100%;color:var(--head);font-weight:600}
 </style>
 <style id="statscta">
@@ -720,7 +720,7 @@ route();
 </script>
 <script>
 const DM=[{n:"Cybersecurity",i:"🛡️",d:"Monitor, detect and test systems for security weaknesses.",on:1},{n:"Digital Marketing",i:"📣",d:"Grow audiences and help websites get found online.",on:1},{n:"Web Development",i:"💻",d:"Build real websites and web apps.",on:0},{n:"Data Analytics",i:"📊",d:"Turn data into insight with analytics and AI tools.",on:0},{n:"AI Automation (No-Code)",i:"🤖",d:"Automate everyday work with AI and no-code tools.",on:0},{n:"AI Engineer (Agents & RAG)",i:"🧠",d:"Build AI agents and retrieval-augmented apps.",on:0}];
-const IMG={soc:"images/soc-analyst.jpg",vapt:"images/vapt.jpg",social:"images/social-media-marketing.jpg",seo:"images/seo-search-marketing.jpg","Web Development":"images/web-development.jpg","Data Analytics":"images/data-analytics-ai.jpg","AI Automation (No-Code)":"images/ai-automation.jpg","AI Engineer (Agents & RAG)":"images/ai-engineer.jpg"};
+const IMG={soc:"images/soc-analyst.jpg",vapt:"images/vapt.jpg",social:"images/social-media-marketing.jpg",seo:"images/seo-search-marketing.jpg","Web Development":"images/web-development.jpg","Data Analytics":"images/data-analytics-ai.jpg","AI Automation (No-Code)":"images/ai-automation.png","AI Engineer (Agents & RAG)":"images/ai-engineer.png"};
 const thumb=(src,alt,ico,href)=>{const a=alt.replace(/&/g,"&amp;"),im=`<img src="${src}" alt="${a}" loading="lazy" onerror="this.style.display='none'">`;return href?`<a class="thumb" href="${href}" data-i="${ico}" aria-label="${a}">${im}</a>`:`<div class="thumb" data-i="${ico}">${im}</div>`};
 const DCATS=["All","Cybersecurity","Digital Marketing","Coming Soon"];
 let DQ="",DSO="";
@@ -732,9 +732,9 @@ function dg(){
 async function notifyOpen(b){if(b.disabled)return;b.disabled=true;const t=b.dataset.t;let email="";
  try{if(CFG&&sb){const{data:{session}}=await sb.auth.getSession();email=session?.user?.email||""}}catch(_){}
  if(email){const say=m=>{toast(m);setTimeout(()=>toast(""),5000)};
-  try{const{error}=await sb.from("notify_requests").insert({email,track:t});if(error)throw error;
+  try{const{error}=await sb.from("notify_requests").insert([{email,track:t}]);if(error)throw error;
    b.textContent="Request saved";say("We’ll email "+email+" when "+t+" opens.")}
-  catch(_){b.disabled=false;say("Could not save your request. Please try again.")}
+  catch(error){console.error("Notify me: insert into public.notify_requests failed:",error);b.disabled=false;say("Could not save your request. Please try again.")}
   return}
  const f=b.parentNode;f.innerHTML=`<input type="email" maxlength="200" autocomplete="email" placeholder="you@example.com" aria-label="Email for updates"><button type="button" class="b n nbtn">Notify me</button><small role="status"></small>`;
  const i=f.querySelector("input"),g=f.querySelector("button");g.onclick=()=>notifySend(f,t);i.onkeydown=e=>{if(e.key=="Enter")notifySend(f,t)};i.focus()}
@@ -742,8 +742,8 @@ async function notifySend(f,track){const i=f.querySelector("input"),b=f.querySel
  if(b.disabled)return;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent="Enter a valid email address.";return}
  if(!CFG||!sb){m.textContent="This is not connected yet.";return}
  b.disabled=true;m.textContent="Saving…";
- try{const{error}=await sb.from("notify_requests").insert({email,track});if(error)throw error;f.innerHTML=`<small role="status">Thank you. We’ll email you when this opens.</small>`}
- catch(_){m.textContent="Could not save. Please try again.";b.disabled=false}}
+ try{const{error}=await sb.from("notify_requests").insert([{email,track}]);if(error)throw error;f.innerHTML=`<small role="status">Thank you. We’ll email you when this opens.</small>`}
+ catch(error){console.error("Notify me: insert into public.notify_requests failed:",error);m.textContent="Could not save. Please try again.";b.disabled=false}}
 function dRender(){$("#dmg").innerHTML=dg();dReveal()}
 const DRM=matchMedia("(prefers-reduced-motion: reduce)");
 let DIO=null,DKILL=[];
