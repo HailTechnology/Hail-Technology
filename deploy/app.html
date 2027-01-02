@@ -728,8 +728,7 @@ function dg(){
  const L=[...TR.map(t=>({n:t.n,c:t.dom,d:t.d,id:t.id,on:1})),...DM.filter(d=>!d.on).map(d=>({n:d.n,c:"Coming Soon",d:d.d,id:d.n,on:0}))];
  const q=DQ.trim().toLowerCase(),F=L.filter(x=>(DF=="All"||x.c==DF)&&(x.n+" "+x.c+" "+x.d).toLowerCase().includes(q));
  if(DSO)F.sort((a,b)=>b.on-a.on||(DSO=="za"?-1:1)*a.n.localeCompare(b.n));
- return F.map(x=>`<div class="card${x.on?"":" up"}">${dart(x.id)}<span class="${x.on?"pl":"cs"}">${x.c}</span><h3>${x.n}</h3><p>${x.d}</p><div class="dfoot">${x.on?`<a class="vt in" href="#track-${x.id}">View Track <i>→</i></a>`:`<span>We’re preparing this domain.</span>`}</div></div>`).join("")||`<p>No tracks match. Try another search or reset the filters.</p>`}
-function dRender(){$("#dmg").innerHTML=dg();dReveal()}
+return F.map(x=>`<div class="card${x.on?"":" up"}">${thumb(IMG[x.id]||IMG[x.n],x.n,(TR.find(t=>t.id==x.id)||DM.find(d=>d.n==x.n)||{}).i||"🎯",x.on?"#track-"+x.id:null)}<span class="${x.on?"pl":"cs"}">${x.c}</span><h3>${x.n}</h3><p>${x.d}</p><div class="dfoot">${x.on?`<a class="vt in" href="#track-${x.id}">View Track <i>→</i></a>`:`<span>We’re preparing this domain.</span>`}</div></div>`).join("")||`<p>No tracks match. Try another search or reset the filters.</p>`}function dRender(){$("#dmg").innerHTML=dg();dReveal()}
 const DRM=matchMedia("(prefers-reduced-motion: reduce)");
 let DIO=null,DKILL=[];
 function dStop(){DKILL.splice(0).forEach(f=>f());if(DIO){DIO.disconnect();DIO=null}}
