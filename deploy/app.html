@@ -195,6 +195,36 @@ html.ld-lock{overflow:hidden}
 .tkb{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 4px 4px;color:var(--head);font-weight:700;font-size:.95rem}
 .card.up .thumb{margin-bottom:14px}
 #dmg>.card:not(.up){display:flex;flex-direction:column}#dmg>.card:not(.up)>.pl{align-self:flex-start}#dmg>.card:not(.up)>h3{margin-bottom:16px}#dmg>.card:not(.up)>p{margin:0 0 16px}#dmg .tg2{margin-top:auto}#dmg .tkb{flex:1;flex-direction:column;align-items:flex-start;justify-content:flex-start}#dmg .tkb .vt.in{align-self:flex-end;margin:auto 0 0}
+.dhead.hero{padding:28px 0 44px;border-radius:0 0 28px 28px}.dhead.hero .w{display:block}.dhead h1{font-size:clamp(1.8rem,5vw,2.4rem);margin-bottom:.2em}.dhead p{margin:0}
+#dcat{padding:36px 0 64px;overflow:clip}.dws{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.dside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--sh)}
+.dpills{display:flex;flex-direction:column;gap:8px}.dpills .tab{text-align:left}.dbar{display:flex;gap:12px;margin-bottom:18px}.dbar input{flex:1;min-width:0}.dbar select{width:auto}
+#dmg{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}#dmg>.card{padding:16px;min-width:0}#dmg .thumb{flex:none;margin-bottom:14px}#dmg>.card>.vt.in{align-self:flex-end;margin:auto 0 0}
+@media(max-width:759px){.dws{grid-template-columns:minmax(0,1fr)}.dside{position:static}.dpills{flex-direction:row;flex-wrap:wrap}.dbar{flex-direction:column}.dbar select{width:100%}}
+.dhead.hero .w{position:relative;padding-right:220px;min-height:160px;align-content:center}#dsph{position:absolute;right:24px;top:0;width:170px;height:170px;cursor:grab;touch-action:pan-y}
+.dpills .tab.on{background:var(--blue);border-color:var(--blue)}.dpr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;color:var(--head)}
+#dmg{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#dmg>.card{display:flex;flex-direction:column;border:1px solid var(--line);background-image:var(--spot),linear-gradient(160deg,var(--card),var(--tint));box-shadow:0 22px 44px -18px rgba(11,42,107,.45)}
+#dmg .pl,#dmg .cs{align-self:flex-start}.dart{display:grid;place-items:center;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px;background:repeating-radial-gradient(circle,transparent 0 23px,rgba(255,255,255,.12) 23px 24px),linear-gradient(135deg,#0a2a74,#1448a8 55%,#2f6fdc)}
+.dart svg{width:54px;height:54px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.dfoot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:flex-end}#dmg .dfoot .vt.in{margin:0}
+#dmg>.card.up{border-style:dashed;cursor:default}#dmg>.card.up .dart{opacity:.5;filter:saturate(.35)}#dmg>.card.up:hover{transform:none;box-shadow:var(--sh)}
+#dmg .rv{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(8,1fr);border-radius:inherit}
+@media(hover:hover){#dmg>.card:not(.up):hover .dart svg{transform:translateY(-6px)}#dmg>.card:hover .vt i{transform:translateX(5px)}}
+@media(max-width:1023px){#dmg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:559px){#dmg{grid-template-columns:minmax(0,1fr)}.dhead.hero .w{padding-right:130px}#dsph{right:12px;width:110px;height:110px}}
+.dorb{--r:80px;--ps:38px;position:absolute;right:24px;top:0;width:180px;height:180px}.dorb #dsph{position:absolute;inset:0;width:100%;height:100%}
+.dh,.dpk{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center}
+.dh{z-index:2;width:64px;height:64px;padding:0;border:0;border-radius:18px;background:none;cursor:pointer;box-shadow:0 10px 26px rgba(2,12,50,.5),0 0 22px rgba(69,198,245,.45);transition:scale .25s var(--spring)}.dh svg{width:100%;height:100%}.dh:active{scale:.92}.dh:focus-visible{border-radius:18px}
+.dpk{z-index:1;width:var(--ps);height:var(--ps);border-radius:50%;pointer-events:none;opacity:0;transform:scale(.35);background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.55),transparent 42%),linear-gradient(150deg,#45c6f5,#2f6fdc 55%,#0b2a6b);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -4px 7px rgba(2,12,50,.45),0 9px 14px -3px rgba(2,12,50,.55);transition:transform .5s var(--spring),opacity .25s}
+.dpk svg{width:55%;height:55%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dorb.is-open .dpk{opacity:1;transform:translate(calc(var(--ux)*var(--r)),calc(var(--uy)*var(--r)));transition-delay:calc(var(--i)*45ms)}
+.dhead.hero .w{min-height:180px;padding-right:240px}
+@media(max-width:559px){.dorb{--r:46px;--ps:28px;right:14px;width:110px;height:110px}.dorb .dh{width:42px;height:42px;border-radius:12px}.dhead.hero .w{min-height:160px;padding-right:130px}}
+.dpk{filter:grayscale(1);transition:transform .5s var(--spring),opacity .25s,filter .25s}
+.dpk:nth-of-type(1){--c1:#22d3ee;--c2:#2563eb;--gl2:34,211,238}.dpk:nth-of-type(2){--c1:#34d399;--c2:#0f766e;--gl2:52,211,153}.dpk:nth-of-type(3){--c1:#38bdf8;--c2:#4338ca;--gl2:99,102,241}.dpk:nth-of-type(4){--c1:#fbbf24;--c2:#f43f5e;--gl2:251,113,85}.dpk:nth-of-type(5){--c1:#a78bfa;--c2:#3b50e0;--gl2:167,139,250}.dpk:nth-of-type(6){--c1:#fde047;--c2:#d97706;--gl2:251,191,36}
+.dorb.is-open .dpk{filter:none;background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.6),transparent 40%),linear-gradient(150deg,var(--c1),var(--c2));box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -4px 7px rgba(2,12,50,.3),0 0 16px 3px rgba(var(--gl2),.75),0 9px 14px -3px rgba(2,12,50,.5)}
+.dpk svg{stroke-width:2.1;filter:drop-shadow(0 1px 1.5px rgba(2,12,50,.65))}
 </style>
 <style id="statscta">
 .b.n.cta{position:relative;overflow:hidden;background-image:linear-gradient(110deg,#0b2a6b,#1d4ea8 30%,#2f6fdc 60%,#3f86ee 85%,#2f6fdc);background-size:250% 100%;animation:ctaFlow 6s ease-in-out infinite alternate;box-shadow:0 0 0 1px rgba(69,198,245,.35),0 8px 20px -4px rgba(47,111,220,.55),0 0 18px rgba(69,198,245,.3)}
@@ -269,10 +299,10 @@ html.ld-lock{overflow:hidden}
 </style>
 </head>
 <body>
-<div id="ldr" role="status" aria-label="Loading Hail Technology"><div class="ld-in"><svg class="ld-mark" viewBox="0 0 766 764" aria-hidden="true"><defs><linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ea8"/><stop offset="1" stop-color="#0b2a6b"/></linearGradient></defs><rect width="766" height="764" rx="190" fill="url(#ldg)"/><rect x="201" y="152" width="77" height="459" rx="38.5" fill="#fff"/><rect x="278" y="343" width="211" height="77" fill="#fff"/><rect x="489" y="295" width="77" height="316" rx="38.5" fill="#fff"/><circle class="dot" cx="527" cy="202" r="58" fill="#45c6f5"/></svg><div class="ld-t"><span><b>LEARN.</b></span><span><b>BUILD.</b></span><span><b>DEMONSTRATE.</b></span></div><div class="ld-bar"><i></i></div></div></div>
+<div id="ldr" role="status" aria-label="Loading Hail Technology"><div class="ld-in"><svg class="ld-mark" viewBox="0 0 766 764" aria-hidden="true"><defs><linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ea8"/><stop offset="1" stop-color="#0b2a6b"/></linearGradient></defs><rect width="766" height="764" rx="190" fill="url(#ldg)"/><rect x="201" y="152" width="77" height="459" rx="38.5" fill="#fff"/><rect x="278" y="343" width="211" height="77" fill="#fff"/><rect x="489" y="295" width="77" height="316" rx="38.5" fill="#fff"/><circle class="dot" cx="527" cy="202" r="58" fill="#45c6f5"/></svg><div style="color:#fff;font-weight:800;font-size:1.25rem">Hail Technology</div><div class="ld-t"><span><b>LEARN.</b></span><span><b>BUILD.</b></span><span><b>DEMONSTRATE.</b></span></div><div class="ld-bar"><i></i></div></div></div>
 <script>(function(){var l=document.getElementById("ldr"),k="hail_ld";try{if(sessionStorage.getItem(k)||matchMedia("(prefers-reduced-motion: reduce)").matches){l.remove();return}sessionStorage.setItem(k,"1")}catch(e){}
 document.documentElement.classList.add("ld-lock");
-setTimeout(function(){l.classList.add("out");document.documentElement.classList.remove("ld-lock");setTimeout(function(){l.remove()},850)},1200)})();</script>
+setTimeout(function(){l.classList.add("out");document.documentElement.classList.remove("ld-lock");setTimeout(function(){l.remove()},850)},1500)})();</script>
 
 <header><div class="w bar"><a class="logo" href="#home" id="lg"></a><button class="menu" id="mb" aria-expanded="false">Menu</button>
 <nav id="nav"><a href="#home">Home</a><a href="#domains">Domains</a><a href="#tracks">Tracks</a><a href="#stipend">Stipend</a><a href="#contact">Contact</a><a class="reg" href="#signup">Sign Up</a></nav></div></header>
@@ -295,7 +325,7 @@ const H3D=()=>{let l="";for(let i=11;i>=0;i--)l+=`<div class="hl${i?"":" f"}" st
 const S={
 hero:()=>`<div class="hero"><div class="w"><div><h1>Learn. Build. <span>Demonstrate.</span></h1><p>Practical, project-based 3-month internships with real tasks and certificates. Learn from recorded lessons, build real work and show what you can do.</p><div class="ac"><a class="b o" href="#domains">Explore Domains →</a></div></div>
 <div class="lap"><svg viewBox="0 0 320 250" role="img" aria-label="Laptop showing the Hail logo"><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a6b"/><stop offset="1" stop-color="#2f6fdc"/></linearGradient></defs><rect x="40" y="20" width="240" height="160" rx="16" fill="#e8f1ff"/><rect x="50" y="30" width="220" height="140" rx="10" fill="url(#gs)"/><rect x="62" y="140" width="80" height="8" rx="4" fill="#45c6f5"/><rect x="62" y="154" width="130" height="8" rx="4" fill="#ffffff55"/><path d="M14 190h292l-18 28H32z" fill="#cfe0ff"/><rect x="262" y="20" width="44" height="44" rx="14" fill="#fff"/><text x="272" y="50" font-size="24">✓</text></svg>${H3D()}</div></div></div>`,
-trust:()=>`<div class="w fl"><div class="card"><div class="row" style="justify-content:space-between"><div><b style="color:var(--head)">Find your domain</b><div class="row" style="margin-top:8px">${["Cybersecurity","Digital Marketing"].map(d=>`<button class="tab hf ${DF==d?"on":""}" onclick="DF=DF=='${d}'?'All':'${d}';document.querySelectorAll('.hf').forEach(b=>b.classList.toggle('on',b.dataset.f==DF))" data-f="${d}">${d}</button>`).join("")}</div></div><a class="b n cta" href="#domains"><span>Choose Your Domain</span><i class="ar" aria-hidden="true">→</i></a></div></div>
+trust:()=>`<div class="w fl"><div class="card"><div class="row" style="justify-content:space-between"><b style="color:var(--head)">Find your domain</b><a class="b n cta" href="#domains"><span>Choose Your Domain</span><i class="ar" aria-hidden="true">→</i></a></div></div>
 <div class="g trust" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${[["🎥","Recorded Video Lessons"],["📝","6 Practical Tasks"],["✅","Evaluated by Hail"],["🏅","3 Certificates + LOR for standout work"],["💰","Up to "+R+"2,000 Stipend"]].map(x=>`<div class="c"><div class="ic">${x[0]}</div>${x[1]}</div>`).join("")}</div></div>`,
 tasks:()=>`<section class="s t"><div class="w">${H("Your Tasks","Six Tasks, Rising","Difficulty","From guided exercises to a final project.")}<div class="g">${TK.map((x,i)=>`<div class="card"><span class="pl">Task ${i+1} · ${x[1]}</span><h3>${x[0]}</h3><p>Weight in your final score: <b style="color:var(--head)">${x[2]}</b></p></div>`).join("")}</div><div class="note">We value your process, what you tried and documented, as well as the result. Make a genuine attempt and you can still earn your certificates, even if some tasks are incorrect. Top 3 stipends have extra eligibility rules. See the <a href="#stipend">Stipend Rules</a>.</div></div></section>`,
 stip:()=>`<section class="s t"><div class="w"><div class="pan"><div class="eb" style="color:var(--sky)">Stipend</div><h2>Top 3 can earn <span>up to ${R}2,000</span></h2><p>1st: ${R}2,000 · 2nd: ${R}1,500 · 3rd: ${R}1,000. Awarded per track in each batch. Minimum scores and a short viva apply. Stipends are awarded only when a track has at least 50 paid students in that batch.</p><p><a class="b w" href="#stipend">View stipend rules →</a></p></div></div></section>`
@@ -312,7 +342,7 @@ const body=[`<label>Full name</label><input placeholder="Your name"><label>Email
 return `<div class="trk">${L.map((x,i)=>`<div class="st ${i==RS?"on":i<RS?"dn":""}"><b>${i+1}</b><span>${x}</span></div>`).join("")}</div><div class="g2" style="margin-top:22px;grid-template-columns:1.3fr 1fr"><div class="card"><h3>${L[RS]}</h3>${body}<div class="row" style="margin-top:20px">${RS?`<button class="b l" onclick="RS--;$('#rg').innerHTML=regv()">Back</button>`:""}${RS<3?`<button class="b o" onclick="RS++;$('#rg').innerHTML=regv()">Next →</button>`:`<button class="b o" aria-disabled="true" disabled>Confirm (coming soon)</button>`}</div></div>
 <div class="pan"><h3>Before You Start</h3><ul class="ck"><li>Active email and phone</li><li>Your chosen track</li><li>${R}599 payment</li><li>Google Drive account for submission</li></ul></div></div>`}
 const V={
-home:()=>S.hero()+S.trust()+(S.domains?S.domains():"")+S.tasks()+S.stip(),
+home:()=>S.hero()+S.trust()+S.tasks()+S.stip(),
 stipend:()=>pg("Stipend Rules","How the Top 3 stipends work, who qualifies and how winners are chosen.")+`<section class="s"><div class="w" style="max-width:860px"><h3>Amounts (per track, per batch)</h3><div class="g">${[["🥇","1st place",R+"2,000"],["🥈","2nd place",R+"1,500"],["🥉","3rd place",R+"1,000"]].map(x=>`<div class="card medal" style="text-align:center"><div class="ic" style="margin:0 auto 8px"><span class="md">${x[0]}</span></div><div class="sub">${x[1]}</div><div style="font-size:2rem;font-weight:800;color:var(--head);letter-spacing:-.03em">${x[2]}</div></div>`).join("")}</div>
 <h3 style="margin-top:34px">Batch</h3><p>Students who register for a track in the same calendar month form one batch.</p>
 <h3 style="margin-top:28px">Minimum batch size</h3><p>Stipends are awarded only when a track has at least 50 paid students in that batch.</p>
@@ -335,7 +365,7 @@ const td=t=>`<div class="hero" style="padding:44px 0 80px"><div class="w" style=
 function route(){const h=(location.hash||"#home").slice(1);let v;
 if(h.startsWith("track-")){const t=TR.find(x=>x.id==h.slice(6));v=t?(typeof tdx==="function"?tdx(t):td(t)):V.home()}else v=(V[h]||V.nf||V.home)();
 $("#app").innerHTML=v;const a=h.startsWith("track-")?"domains":h;document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.getAttribute("href")=="#"+a));
-$("#nav").classList.remove("open");$("#mb").setAttribute("aria-expanded","false");h=="domains"&&$("#domains")?$("#domains").scrollIntoView():scrollTo(0,0)}
+$("#nav").classList.remove("open");$("#mb").setAttribute("aria-expanded","false");scrollTo(0,0)}
 $("#ft").innerHTML=`<div class="w"><div class="g"><div><a class="logo" href="#home" style="margin-bottom:8px">${MK()}Hail Technology</a>Learn. Build. Demonstrate.</div><div><b>Tracks</b>${TR.map(t=>`<a href="#track-${t.id}">${t.n}</a>`).join("")}</div><div><b>Company</b><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#terms">Terms</a><a href="#privacy">Privacy Policy</a><a href="#refund">Refund Policy</a></div><div><b>Contact</b><br><a href="mailto:hailtechnology.support@gmail.com" style="display:inline;overflow-wrap:anywhere">hailtechnology.support@gmail.com</a><br>+91 9292460798</div></div><p style="margin-top:24px;opacity:.85">© 2026 Hail Technology.</p></div>`;
 $("#mb").onclick=()=>{const o=$("#nav").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o)};
 addEventListener("hashchange",route);route();
@@ -690,12 +720,57 @@ route();
 const DM=[{n:"Cybersecurity",i:"🛡️",d:"Monitor, detect and test systems for security weaknesses.",on:1},{n:"Digital Marketing",i:"📣",d:"Grow audiences and help websites get found online.",on:1},{n:"Web Development",i:"💻",d:"Build real websites and web apps.",on:0},{n:"Data Analytics & AI",i:"📊",d:"Turn data into insight with analytics and AI tools.",on:0}];
 const IMG={soc:"images/soc-analyst.jpg",vapt:"images/vapt.jpg",social:"images/social-media-marketing.jpg",seo:"images/seo-search-marketing.jpg","Web Development":"images/web-development.jpg","Data Analytics & AI":"images/data-analytics-ai.jpg"};
 const thumb=(src,alt,ico,href)=>{const a=alt.replace(/&/g,"&amp;"),im=`<img src="${src}" alt="${a}" loading="lazy" onerror="this.style.display='none'">`;return href?`<a class="thumb" href="${href}" data-i="${ico}" aria-label="${a}">${im}</a>`:`<div class="thumb" data-i="${ico}">${im}</div>`};
-S.domains=()=>`<section class="s t" id="domains"><div class="w">${H("Hail Domains","Choose Your","Domain","Pick a domain, then choose the track you want to build in.")}<div class="row" style="justify-content:center;margin-bottom:22px">${["All","Cybersecurity","Digital Marketing","Coming Soon"].map(d=>`<button class="tab dtab ${DF==d?"on":""}" data-f="${d}" onclick="setDF(this)">${d}</button>`).join("")}</div><div class="g2" id="dmg">${dg()}</div><div class="ban">Take two tracks in the same domain as a combo for ${R}999 (6 months in total). The second track starts after the first track's 3 months end.</div></div></section>`;
-function dg(){const L=DM.filter(d=>DF=="All"?1:DF=="Coming Soon"?!d.on:d.on&&d.n==DF);return L.map(d=>d.on?actCard(d):soonCard(d)).join("")||"<p>Nothing to show.</p>"}
-function actCard(d){return `<div class="card"><div class="art" style="top:16px;bottom:auto">${d.i}</div><span class="pl">Available now</span><h3 style="padding-right:80px">${d.n}</h3><p style="padding-right:70px">${d.d}</p><p style="color:var(--head);font-weight:700">3 months · 6 tasks · ${R}599 each, or ${R}999 combo</p><div class="tg2">${TR.filter(t=>t.dom==d.n).map(t=>`<div class="tk">${thumb(IMG[t.id],t.n,t.i,"#track-"+t.id)}<div class="tkb"><span>${t.i} ${t.n}</span><a class="vt in" href="#track-${t.id}">View Track <i>→</i></a></div></div>`).join("")}</div></div>`}
-function soonCard(d){return `<div class="card up">${thumb(IMG[d.n],d.n,d.i)}<span class="cs">Coming Soon</span><h3 style="margin-top:12px">${d.n}</h3><p>${d.d}</p><p>We’re preparing this domain.</p></div>`}
-function setDF(b){DF=b.dataset.f;document.querySelectorAll(".dtab").forEach(x=>x.classList.toggle("on",x.dataset.f==DF));$("#dmg").innerHTML=dg()}
-V.domains=()=>V.home();
+const DCATS=["All","Cybersecurity","Digital Marketing","Coming Soon"];
+let DQ="",DSO="";
+const DICO={soc:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>',vapt:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M8 10.500h5M10.500 8v5"/>',social:'<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/>',seo:'<path d="M3 21h18M6 17v-4M11 17V9M16 17V5"/>',"Web Development":'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',"Data Analytics & AI":'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="6" y="6" width="12" height="12" rx="3"/><circle cx="12" cy="12" r="2"/>'};
+const dart=k=>`<div class="dart" aria-hidden="true"><svg viewBox="0 0 24 24">${DICO[k]}</svg></div>`;
+function dg(){
+ const L=[...TR.map(t=>({n:t.n,c:t.dom,d:t.d,id:t.id,on:1})),...DM.filter(d=>!d.on).map(d=>({n:d.n,c:"Coming Soon",d:d.d,id:d.n,on:0}))];
+ const q=DQ.trim().toLowerCase(),F=L.filter(x=>(DF=="All"||x.c==DF)&&(x.n+" "+x.c+" "+x.d).toLowerCase().includes(q));
+ if(DSO)F.sort((a,b)=>b.on-a.on||(DSO=="za"?-1:1)*a.n.localeCompare(b.n));
+ return F.map(x=>`<div class="card${x.on?"":" up"}">${dart(x.id)}<span class="${x.on?"pl":"cs"}">${x.c}</span><h3>${x.n}</h3><p>${x.d}</p><div class="dfoot">${x.on?`<a class="vt in" href="#track-${x.id}">View Track <i>→</i></a>`:`<span>We’re preparing this domain.</span>`}</div></div>`).join("")||`<p>No tracks match. Try another search or reset the filters.</p>`}
+function dRender(){$("#dmg").innerHTML=dg();dReveal()}
+const DRM=matchMedia("(prefers-reduced-motion: reduce)");
+let DIO=null,DKILL=[];
+function dStop(){DKILL.splice(0).forEach(f=>f());if(DIO){DIO.disconnect();DIO=null}}
+function dReveal(){
+ if(DIO)DIO.disconnect();DIO=null;if(DRM.matches||typeof IntersectionObserver=="undefined")return;
+ DIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;DIO.unobserve(e.target);const o=e.target.querySelector(".rv");if(o){o.classList.add("go");setTimeout(()=>o.remove(),1500)}}),{threshold:.1});
+ document.querySelectorAll("#dmg>.card").forEach(c=>{const o=document.createElement("div");o.className="rv";o.setAttribute("aria-hidden","true");
+  o.innerHTML=Array.from({length:48},(_,i)=>`<b style="--d:${Math.round(((i/6|0)+i%6+Math.random()*2)*50)}ms"></b>`).join("");c.appendChild(o);DIO.observe(c)})}
+const DPUCK=['<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>','<path d="M4 20h16M7 16v-5M12 16V5M17 16v-8"/>','<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>','<path d="M4 10v4h4l9 5V5l-9 5zM8 14l1.500 6"/>','<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>','<path d="M3 6h6l2 3h10v10H3z"/>'];
+const dorbit=()=>DPUCK.map((d,i)=>{const a=(i*60-90)*Math.PI/180;return `<i class="dpk" aria-hidden="true" style="--i:${i};--ux:${Math.cos(a).toFixed(3)};--uy:${Math.sin(a).toFixed(3)}"><svg viewBox="0 0 24 24">${d}</svg></i>`}).join("")+`<button type="button" class="dh" aria-label="Show domain icons" aria-expanded="false">${MK()}</button>`;
+function dInit(){
+ dStop();const c=$("#dsph");if(!c)return;dReveal();
+ const x=c.getContext("2d"),N=260,P=Array.from({length:N},(_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]});
+ let ry=0,rx=-.3,raf=0,seen=true,drag=null;
+ const draw=()=>{const w=c.width,h=w/2;x.clearRect(0,0,w,w);const a=Math.cos(ry),b=Math.sin(ry),d=Math.cos(rx),e=Math.sin(rx);
+  for(const[px,py,pz]of P){const X=px*a+pz*b,Z=pz*a-px*b,Y=py*d-Z*e,z=py*e+Z*d;x.fillStyle=`rgba(190,235,255,${.2+.4*(z+1)})`;x.beginPath();x.arc(h+X*h*.9,h+Y*h*.9,1.2+1.4*(z+1),0,7);x.fill()}};
+ const loop=()=>{raf=0;if(!c.isConnected||!seen||DRM.matches)return;if(!drag)ry+=.003;draw();raf=requestAnimationFrame(loop)};
+ const go=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+ const on=(t,ev,f,o)=>{t.addEventListener(ev,f,o);DKILL.push(()=>t.removeEventListener(ev,f,o))};
+ on(c,"pointerdown",v=>{drag=[v.clientX,v.clientY];c.setPointerCapture(v.pointerId)});
+ on(c,"pointermove",v=>{if(!drag)return;ry+=(v.clientX-drag[0])*.01;rx=Math.max(-1.2,Math.min(1.2,rx-(v.clientY-drag[1])*.01));drag=[v.clientX,v.clientY];draw()});
+ ["pointerup","pointercancel"].forEach(n=>on(c,n,()=>drag=null));
+ const orb=c.parentNode,hb=orb.querySelector(".dh");let pin=false,hov=false,foc=false;
+ const sync=()=>{const o=pin||hov||foc;orb.classList.toggle("is-open",o);hb.setAttribute("aria-expanded",o)};
+ on(hb,"pointerenter",v=>{if(v.pointerType=="mouse"){hov=true;sync()}});
+ on(orb,"pointerleave",v=>{if(v.pointerType=="mouse"){hov=false;sync()}});
+ on(hb,"focus",()=>{foc=hb.matches(":focus-visible");sync()});
+ on(hb,"blur",()=>{foc=false;sync()});
+ on(hb,"click",()=>{pin=!pin;if(!pin)hov=foc=false;sync()});
+ on(hb,"keydown",v=>{if(v.key=="Escape"){pin=hov=foc=false;sync()}});
+ on(document,"pointerdown",v=>{if(!orb.contains(v.target)){pin=false;sync()}});
+ if(!DRM.matches)on(window,"scroll",()=>{orb.style.translate="0 "+Math.min(60,scrollY*.25)+"px"},{passive:true});
+ if(typeof IntersectionObserver!="undefined"){const io=new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)go()});io.observe(c);DKILL.push(()=>io.disconnect())}
+ DKILL.push(()=>cancelAnimationFrame(raf));draw();go()}
+addEventListener("hashchange",dStop)
+function setDF(b){DF=b.dataset.f;document.querySelectorAll(".dtab").forEach(x=>{const on=x.dataset.f==DF;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});dRender()}
+function dReset(){DF="All";DQ="";DSO="";$("#dq").value="";$("#dso").value="";setDF(document.querySelector('.dtab[data-f="All"]'))}
+V.domains=()=>(setTimeout(dInit,0),`<div class="hero dhead"><div class="w"><h1>Explore Domains</h1><p>Pick a domain, then choose the track you want to build in.</p><div class="dorb"><canvas id="dsph" width="360" height="360" role="img" aria-label="Rotating particle sphere, drag to turn"></canvas>${dorbit()}</div></div></div>
+<section class="s" id="dcat"><div class="w dws"><aside class="dside" aria-label="Filters"><h3>Browse Domains</h3><div class="dpills">${DCATS.map(d=>`<button class="tab dtab ${DF==d?"on":""}" data-f="${d}" aria-pressed="${DF==d}" onclick="setDF(this)">${d}</button>`).join("")}</div>
+<p><b>3 months · 6 tasks</b></p><div class="dpr"><span>Each track</span><b>${R}599</b><span>Two tracks, same domain</span><b>${R}999</b></div><p>The second track starts after the first track's 3 months end.</p><button class="b l" onclick="dReset()">Reset filters</button></aside>
+<div><div class="dbar"><input id="dq" type="search" aria-label="Search tracks" placeholder="Search tracks" value="${esc(DQ)}" oninput="DQ=this.value;dRender()"><select id="dso" aria-label="Sort tracks" onchange="DSO=this.value;dRender()">${[["","Featured order"],["az","Name A–Z"],["za","Name Z–A"]].map(o=>`<option value="${o[0]}" ${DSO==o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div><div id="dmg">${dg()}</div></div></div></section>`);
 V.tracks=()=>{MYV=true;setTimeout(loadDash,0);return pg("My Tracks","Your purchased tracks, grouped by domain.")+`<section class="s"><div class="w" id="dz"><p>Loading your tracks…</p></div></section>`};
 function myList(){const{tracks,en,subs}=DASH,m=tracks.filter(t=>en.has(t.id));
  $("#dz").innerHTML=m.length?`<div class="g2">${m.map(t=>{const x=TR.find(y=>y.id==t.slug);return `<div class="card pb"><span class="pl">${esc(t.domain)}</span><h3>${esc(t.title)}</h3><p>${subLine(subs[t.id])}</p><div class="cr"><button class="b n" onclick="openTrack('${esc(t.id)}')">${subs[t.id]?"Continue":"Open"} →</button><span class="wvs" data-wv="${esc(t.slug)}" data-c="b l"></span></div><div class="art">${x?x.i:"🎓"}</div></div>`}).join("")}</div>`:`<div class="card empty"><div class="ic">📚</div><h3>You haven’t enrolled in any track yet</h3><p>Explore our domains and pick a track to get started.</p><a class="b o" href="#domains">Explore Domains</a></div>`}
@@ -862,7 +937,7 @@ function tdx(t){
   <div class="tcta">${cta("o")}<span class="wvs" data-wv="${id}" data-c="b w"></span><a class="b l" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#stipend">View stipend rules</a></div>
   <p class="tnote">All sales are final (<a href="#refund">Refund Policy</a>) · Certificates included · <a href="#checkout">Buying two tracks? Choose both at checkout</a></p>
  </div>
- <div class="pv"><span class="fb fb1">🎯 Real Project Experience</span>${thumb((typeof IMG!=="undefined"&&(IMG[t.id]||IMG[t.n]||IMG[t.k]))||IMG.vapt,t.n+" track preview",t.i)}<span class="fb fb2">✅ Scored by Hail</span><div class="chips"><span>3 months</span><span>6 tasks</span><span>Up to 4 certificates</span></div></div>
+ <div class="pv"><span class="fb fb1">🎯 Real Project Experience</span>${thumb(IMG[t.id]||IMG[t.n]||IMG[t.k]||IMG.vapt,t.n,t.i)}<span class="fb fb2">✅ Scored by Hail</span><div class="chips"><span>3 months</span><span>6 tasks</span><span>Up to 4 certificates</span></div></div>
  </div></div>
  <div class="tvs"><div class="w"><span>🎥 Recorded Lessons</span><span>🧩 100% Project Based</span><span>✅ Scored by Hail</span><span>🎓 Certificates Included</span></div></div>`;
  const opps=`<section class="tsec"><div class="w"><h2 class="ct">Complete the Projects &amp; Unlock <span>Amazing Opportunities</span></h2><div class="ops">${[["🎥","Learn at Your Pace","Recorded lessons"],["🧩","Build Real Projects","Six tasks that get harder"],["📝","Scored by Hail","Weighted score across all tasks"],["🎓","Earn Certificates","Training, Internship, Experience, LOR"],["🏆","Top-3 Rewards","Up to "+R+"2,000 per track"]].map(x=>`<div class="op"><div class="ic">${x[0]}</div><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")}</div></div></section>`;
