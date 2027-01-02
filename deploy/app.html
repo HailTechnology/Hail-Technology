@@ -490,39 +490,51 @@ let PAYING=false;
 function toast(t){let d=$("#toast");if(!d){d=document.createElement("div");d.id="toast";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:92vw;background:#0b2a6b;color:#fff;border-radius:14px;padding:14px 20px;z-index:30;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3)";document.body.appendChild(d)}
  d.textContent=t;d.style.display=t?"block":"none"}
 function payBusy(b){PAYING=b;document.querySelectorAll(".paybtn").forEach(x=>{x.disabled=b;x.style.opacity=b?.6:1})}
+async function apiPost(url,token,body){
+ const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify(body)});
+ const data=await res.json().catch(()=>null);
+ if(!res.ok||!data){const e=data&&(data.error?.description||data.error?.message||data.error||data.message);throw new Error(typeof e==="string"?e:"Payment server error ("+res.status+")")}
+ return data;
+}
+function payAmount(slugs){
+ const picked=[...new Set(slugs)].map(id=>TR.find(t=>t.id===id)).filter(Boolean);
+ if(!picked.length||picked.length>2)return 0;
+ return picked.length===2&&picked[0].dom===picked[1].dom?99900:picked.length*59900;
+}
 async function buy(slugs){
  if(PAYING)return;
  if(!CFG)return toast("Payments are not configured yet.");
+ const amount=payAmount(slugs);
+ if(!amount)return toast("Please choose one or two tracks.");
  const{data:{session}}=await sb.auth.getSession();
  if(!session){toast("Please log in or sign up to enrol.");location.hash="login";return}
  payBusy(true);toast("Preparing secure checkout…");
  try{
-  const{data:o,error}=await sb.functions.invoke("create-order",{body:{track_slugs:slugs}});
-  if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch{}throw new Error(m)}
+  const o=await apiPost("/api/create-order",session.access_token,{amount,currency:"INR",receipt:"rcpt_"+Date.now()});
+  if(!o.key_id||!o.order_id)throw new Error("Payment server did not return key_id and order_id.");
   if(typeof Razorpay==="undefined")throw new Error("Payment window could not load. Check your connection and try again.");
-  const z=new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount,currency:o.currency,name:"Hail Technology",description:o.description,prefill:{email:o.email},theme:{color:"#0b2a6b"},
-   handler:r=>confirmPay(r),
+  const z=new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount,currency:o.currency,name:"Hail Technology",description:o.description||"Track enrolment",prefill:{email:session.user.email},theme:{color:"#0b2a6b"},
+   handler:r=>confirmPay(r,slugs),
    modal:{ondismiss:()=>{toast("Payment cancelled. You have not been charged.");payBusy(false)}}});
   z.on("payment.failed",r=>{toast("Payment failed: "+((r.error&&r.error.description)||"please try again")+". You can retry.");payBusy(false)});
   toast("");z.open();
- }catch(x){toast(x.message||"Something went wrong. Please try again.");payBusy(false)}
+ }catch(x){console.error(x);toast(x.message||"Something went wrong. Please try again.");payBusy(false)}
 }
-async function confirmPay(r){
+async function confirmPay(r,slugs=[]){
  toast("Payment received. Verifying…");
  try{
-  const{data,error}=await sb.functions.invoke("verify-payment",{body:{razorpay_order_id:r.razorpay_order_id,razorpay_payment_id:r.razorpay_payment_id,razorpay_signature:r.razorpay_signature}});
-  if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch{}throw new Error(m)}
-  let st=data.status;
-  for(let i=0;i<30&&st!=="completed"&&st!=="duplicate";i++){
-   await new Promise(s=>setTimeout(s,3000));
-   const{data:q}=await sb.from("orders").select("status").eq("razorpay_order_id",r.razorpay_order_id).maybeSingle();
-   if(q)st=q.status;toast("Confirming your payment…");
+  const{data:{session}}=await sb.auth.getSession();
+  const data=await apiPost("/api/verify-payment",session?.access_token,{razorpay_order_id:r.razorpay_order_id,razorpay_payment_id:r.razorpay_payment_id,razorpay_signature:r.razorpay_signature});
+  if(data.success===false||data.verified===false)throw new Error(data.message||"Verification failed");
+  let done=false;
+  for(let i=0;i<10&&!done;i++){
+   await syncOwned();done=slugs.length>0&&slugs.every(x=>OWNED.has(x));
+   if(!done){toast("Confirming your access…");await new Promise(z=>setTimeout(z,3000))}
   }
   payBusy(false);
-  if(st==="completed"){syncOwned();toast("Payment confirmed. Your track is unlocked!");location.hash="dashboard";setTimeout(()=>toast(""),4000)}
-  else if(st==="duplicate")toast("You already had access to this track. Your extra payment will be refunded; please contact support.");
-  else toast("Your payment is received but still being confirmed. Check your dashboard in a few minutes, or contact support with payment ID "+r.razorpay_payment_id+".");
- }catch(x){payBusy(false);toast((x.message||"Verification failed")+". If money was deducted, contact support with payment ID "+r.razorpay_payment_id+".")}
+  if(done){toast("Payment confirmed. Your track is unlocked!");location.hash="dashboard";setTimeout(()=>toast(""),4000)}
+  else toast("Your payment is verified, but your track is not unlocked yet. Please contact support with payment ID "+r.razorpay_payment_id+".");
+ }catch(x){console.error(x);payBusy(false);toast((x.message||"Verification failed")+". If money was deducted, contact support with payment ID "+r.razorpay_payment_id+".")}
 }
 V.checkout=()=>pg("Checkout","Choose one or two tracks. The final price is calculated securely on our server.")+`<section class="s"><div class="w" style="max-width:620px"><div class="card">${["Cybersecurity","Digital Marketing"].map(d=>`<h3 style="margin-top:8px">${d}</h3>${TR.filter(t=>t.dom==d).map(t=>`<label style="display:flex;gap:10px;align-items:center;color:var(--head);font-size:1rem;margin:8px 0"><input type="checkbox" class="ck2" value="${t.id}" style="width:auto" onchange="ckEst()"> ${t.i} ${t.n}</label>`).join("")}`).join("")}
 <p id="est" style="font-weight:700;color:var(--head)">Select a track</p><p style="font-size:.92rem;margin:8px 0 4px">Note: Rewards are awarded only when a track has at least 50 paid students in that batch.</p><label class="consent"><input type="checkbox" id="ckc" required aria-required="true" style="width:auto" onchange="document.getElementById('ckm').textContent=''"><span>I have read the <a href="#terms" target="_blank" rel="noopener">Terms</a>, <a href="#stipend" target="_blank" rel="noopener">Rewards Rules</a> and <a href="#refund" target="_blank" rel="noopener">No-Refund Policy</a>.</span></label><div id="ckm" role="alert" style="color:#c0392b;font-weight:600;min-height:1.3em;margin-bottom:8px"></div><button class="b o paybtn" onclick="payGate()">Pay Securely with Razorpay</button><p style="margin-top:12px;font-size:.9rem">Two tracks in the same domain cost ${R}999 in total. The second track starts after the first track's 3 months end. Estimate only; the amount in the payment window is the amount you pay.</p></div></div></section>`;
